@@ -2092,6 +2092,220 @@ const projects = [
       },
     ],
   },
+  {
+    id: 13,
+    slug: 'galaxy-express-999',
+    title: 'Galaxy Express 999: Negotiopolis',
+    year: '2025',
+    program: 'Interstellar Habitat + Urban Design',
+    category: 'Architecture',
+    location: 'Interstellar Space',
+    team: 'Team EBS (Endless Beyond the Stars)',
+    role: 'Social system & urban composition of habitat modules, agora-based negotiation system, diagrams',
+    thumbnail: '/images/projects/galaxy-express-999/cover.webp',
+    recognition: [
+      'Honourable Mention — Project Hyperion Design Competition, i4is (2025)',
+    ],
+    description:
+      'The city inside a ship for a 250-year voyage — a structure each generation can redefine, negotiated in a central agora and rebuilt through repair modules.',
+    sections: [
+      // 1. Hero — the city after landing (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/galaxy-express-999/cover.webp',
+        alt: 'Aerial view of Negotiopolis after landing, a ring city set in a desert landscape',
+        size: 'full',
+      },
+
+      // 2. Overview
+      {
+        type: 'text',
+        heading: 'Negotiopolis',
+        body: 'Migrating to another star system would take longer than a human lifetime. This project imagines what the city inside a ship must be during a 250-year voyage. Its people are not passengers but generations born, living and dying on board, so the ship must be a city whose society and resources circulate within it.\n\nThose who design it at departure cannot know what the arriving generation will need. Instead of loading a finished city, we built a structure each generation can redefine. In the agora at the center, every generation negotiates its problems, and repair modules turn the results into space, enabled by a closed-loop ecosystem, fusion energy and a knowledge archive. What lands after 250 years is a city that has rewritten itself.',
+      },
+
+      // 3. Spacecraft concept (Image Left, Text Right)
+      {
+        type: 'image-left-text-right',
+        heading: 'Negotiation & Repair',
+        body: 'Two concepts frame the project. The systematic concept is negotiation in the agora, where future challenges are negotiated. The spacecraft concept is modular & repair: the outcomes of those negotiations are applied through the repair module.',
+        image: {
+          src: '/images/projects/galaxy-express-999/concept_modular_repair.webp',
+          alt: 'Exploded diagram of the spacecraft with habitat and recovery modules',
+          caption: 'Spacecraft concept — modular & repair, with habitat and recovery modules.',
+        },
+      },
+
+      // 4. Agenda
+      {
+        type: 'text',
+        heading: 'Layered City',
+        body: 'The agenda is a layered city: an urban concept that maximizes space efficiency by integrating multiple ground levels. Vertical and horizontal layering enhances green spaces, walkability and connectivity, creating a sustainable and dynamic urban environment that fosters interaction between nature and people.\n\nIn the past, green space lay on the ground level among low-rise buildings, with few opportunities to interact with it within the living area. The current elevated green city expands green space onto the roofs of high-rise buildings. The layered city maximizes green space by using layered ground levels with various types of buildings, giving a visual experience of diverse greenery across the levels.',
+      },
+
+      // 5. Past, current, future (Row of three)
+      {
+        type: 'image-row',
+        aspect: 'original',
+        images: [
+          {
+            src: '/images/projects/galaxy-express-999/agenda_past.webp',
+            alt: 'Past — green space on the ground level among low-rise buildings',
+            caption: 'Past',
+          },
+          {
+            src: '/images/projects/galaxy-express-999/agenda_current.webp',
+            alt: 'Current — elevated green city with green space on building roofs',
+            caption: 'Current — elevated green city',
+          },
+          {
+            src: '/images/projects/galaxy-express-999/agenda_future.webp',
+            alt: 'Future — layered city with green space on layered ground levels',
+            caption: 'Future — layered city',
+          },
+        ],
+      },
+
+      // 6. Program circulation (Text Left, Image Right)
+      {
+        type: 'text-left-image-right',
+        heading: 'Program Circulation',
+        body: 'The urban system is designed with a diverse distribution of programs to ensure sustainable energy circulation and efficient resource use. The programs are placed according to user distribution and functional needs, optimizing accessibility and interaction. This integration fosters a self-sufficient urban environment, enhancing resilience and adaptability for future living.',
+        image: {
+          src: '/images/projects/galaxy-express-999/program_circulation.webp',
+          alt: 'Network diagram of programs around the resident',
+          caption: 'Integrated program circulation for sustainable living.',
+        },
+      },
+
+      // 7. Habitation module (Image Left, Text Right)
+      {
+        type: 'image-left-text-right',
+        heading: 'Habitation Module',
+        body: "The Habitation Module is built with a modular assembly system that allows flexible arrangements to meet user needs, so that personalized configurations create diverse atmospheres within the same level. Artificial gravity is generated through the module's rotation, giving residents Earth-like conditions, and the modular structure allows for future expansions and modifications.\n\nLevels are organized by gravitational strength, with movement through vertical elevators and the agora — both a transportation hub and a communal space that helps mitigate the psychological challenges of long-term habitation in space. At the uppermost level, where gravity is lowest, the Floating Green Pot extends greenery into three-dimensional space.",
+        image: {
+          src: '/images/projects/galaxy-express-999/habitation_section.webp',
+          alt: 'Sections of habitation modules 1 and 2 with program levels',
+          caption: 'Section — habitation modules 1 and 2, 750 people each.',
+        },
+      },
+
+      // 8. Construction process (Row of three)
+      {
+        type: 'image-row',
+        aspect: 'original',
+        images: [
+          {
+            src: '/images/projects/galaxy-express-999/process_1.webp',
+            alt: 'Construction process 1 — urban layers on two-dimensional space',
+            caption: 'Urban layer on 2D space',
+          },
+          {
+            src: '/images/projects/galaxy-express-999/process_2.webp',
+            alt: 'Construction process 2 — layers flowing into an aerospace form, from 1G to 0G',
+            caption: 'Flow with aerospace form',
+          },
+          {
+            src: '/images/projects/galaxy-express-999/process_3.webp',
+            alt: 'Construction process 3 — radial structure for stability',
+            caption: 'Structure for stability',
+          },
+        ],
+      },
+
+      // 9. Levels (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/galaxy-express-999/levels.webp',
+        alt: 'Chart of module levels from 1.0 to 3G2',
+        size: 'full',
+        caption: 'Levels from 1.0 (1G) to 3G2 (0G) — the artificial river and mobility road, 25 m and 35 m agora modules, green, massing, forest and farm modules, and floating green pots.',
+      },
+
+      // 10. Main render (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/galaxy-express-999/main_render.webp',
+        alt: 'Interior of the habitation module seen from the 1.0 level',
+        size: 'full',
+        caption: 'View from the 1.0 level of the habitation module.',
+      },
+
+      // 11. Zoning
+      {
+        type: 'text',
+        heading: 'Demand-Driven Urban Zoning',
+        body: 'The zoning strategy responds dynamically to human needs, shaping the scale and location of each program according to collective demand. The zones are connected through future-oriented mobility and organic circulation, forming an adaptable and interactive urban system.',
+      },
+
+      // 12. Zoning diagram (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/galaxy-express-999/zoning.webp',
+        alt: 'Axonometric diagram of program zones connected by circulation',
+        size: 'full',
+        caption: 'Urban zoning system — residential, commercial, culture, office, education, industry, green/farm and community (agora) zones.',
+      },
+
+      // 13. Green space
+      {
+        type: 'text',
+        heading: 'Green Space',
+        body: 'The modular green space system lets users customize their environment according to individual needs and preferences. Flexible configurations create diverse atmospheres within the same space, while artificial gravity and modular adaptability ensure comfort, sustainability and long-term usability — an ever-evolving urban ecosystem where nature and architecture coexist.',
+      },
+
+      // 14. Green space renders (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/galaxy-express-999/green_space.webp',
+          alt: 'Planted modules and a red stair around a water channel',
+          caption: 'Customized green space for personalized living.',
+        },
+        right: {
+          src: '/images/projects/galaxy-express-999/green_levels.webp',
+          alt: 'Cutaway of the ring with labelled levels',
+          caption: 'Levels from 1.0 (residential + commercial) to 3G2 (floating green).',
+        },
+      },
+
+      // 15. Agora
+      {
+        type: 'text',
+        heading: 'Agora',
+        body: "Over a 250-year voyage, the city's problems and needs change with every generation. So that the rules set at departure do not decide all later life, an agora at the center lets communities discuss and agree; residents propose problems and changes, and agreements are realized by adjusting programs and replacing modules.\n\nThe agora has no fixed use; its role shifts with its neighbors — community and learning between housing and education, exhibitions and collaboration between industry and research. Co-working, exhibition and learning spaces connect floor by floor around the central negotiation table, and outdoor stairs and decks gather residents from many levels.",
+      },
+
+      // 16. Agora axonometric & render (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/galaxy-express-999/agora_axon.webp',
+          alt: 'Exploded axonometric of the agora',
+          caption: 'Exploded axonometric — co-working space, exhibition, learning space, external stair, negotiation table and meeting place.',
+        },
+        right: {
+          src: '/images/projects/galaxy-express-999/agora_render.webp',
+          alt: 'The agora with planted decks and red outdoor stairs',
+          caption: 'Decks and outdoor stairs gather residents from many levels.',
+        },
+      },
+
+      // 17. Quote
+      {
+        type: 'quote',
+        body: "Each generation's needs are debated in the agora, and its agreements reshape programs and modules into the city's next form.",
+        attribution: 'Galaxy Express 999 — Negotiopolis',
+      },
+
+      // 18. Recognition
+      {
+        type: 'text',
+        heading: 'Recognition',
+        body: 'Honourable Mention, Project Hyperion Design Competition — Initiative for Interstellar Studies (i4is), July 2025.\n\nTeam EBS came together to design a spacecraft for interstellar travel: two architectural designers, a social scientist and two engineers. My part covered the social system and urban composition of the habitat modules, the agora-based negotiation system and the diagrams.',
+      },
+    ],
+  },
 ];
 
 export default projects;
