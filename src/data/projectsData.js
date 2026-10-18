@@ -171,7 +171,7 @@ const projects = [
     program: 'Urban Design',
     category: 'Urban Design',
     location: 'Seoul, Korea',
-    thumbnail: '/images/projects/yongsan-riverway/cover.webp',
+    thumbnail: '/images/projects/yongsan-riverway/cover_2026.webp',
     team: 'Hyeonguk Jeon, Sanghoon Byun',
     recognition: [
       'Excellence Award — 2nd Urban Design Works Exhibition, Urban Design Institute of Korea (2025)',
@@ -182,7 +182,7 @@ const projects = [
       // 1. Hero Cover Image (Full width)
       {
         type: 'image',
-        src: '/images/projects/yongsan-riverway/cover.webp',
+        src: '/images/projects/yongsan-riverway/cover_2026.webp',
         alt: 'Yongsan Riverway — Waterfront perspective',
         size: 'full',
       },
@@ -359,7 +359,7 @@ const projects = [
     program: 'Collective Housing & Waste Infrastructure',
     category: 'Architecture',
     location: 'Seoul, Korea',
-    thumbnail: '/images/projects/living-loop/main_render.webp',
+    thumbnail: '/images/projects/living-loop/main_render_2026.webp',
     recognition: [
       'Exhibited — UIA 2023 Copenhagen Global Student Summit',
       'Paper — Proceedings of the Design Conference of AIK, 2023 Vol.41 No.2',
@@ -370,7 +370,7 @@ const projects = [
       // 1. Hero Cover Image (Full width)
       {
         type: 'image',
-        src: '/images/projects/living-loop/main_render.webp',
+        src: '/images/projects/living-loop/main_render_2026.webp',
         alt: 'Living Loop — night rendering',
         size: 'full',
       },
