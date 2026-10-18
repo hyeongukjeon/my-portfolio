@@ -1,4 +1,10 @@
 import { Link, useLocation } from 'react-router-dom';
+import projects from '../data/projectsData';
+
+// Research items share the /projects/:slug detail route but belong to /research.
+const researchSlugs = new Set(
+  projects.filter((p) => p.category === 'Research').map((p) => p.slug)
+);
 
 const navItems = [
   { label: 'Projects', href: '/projects' },
@@ -11,10 +17,14 @@ const navItems = [
 export default function Header() {
   const location = useLocation();
 
+  const detailSlug = location.pathname.match(/^\/projects\/([^/]+)/)?.[1];
+  const sectionPath =
+    detailSlug && researchSlugs.has(detailSlug) ? '/research' : location.pathname;
+
   const isActive = (href) => {
     const path = href.split('#')[0];
-    if (path === '/') return location.pathname === '/';
-    return location.pathname === path || location.pathname.startsWith(`${path}/`);
+    if (path === '/') return sectionPath === '/';
+    return sectionPath === path || sectionPath.startsWith(`${path}/`);
   };
 
   return (

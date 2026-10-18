@@ -1,7 +1,9 @@
 /**
  * Project data — single source of truth.
  *
- * Each project has an optional `sections` array for the detail page.
+ * Each project has an optional `sections` array for the detail page. Optional
+ * header fields: `team` and `role` (strings) and `recognition` (array of
+ * strings — awards, exhibitions, publications).
  * Section types:
  *   { type: 'image',                  src, alt, size: 'full'|'medium'|'small', caption? }
  *   { type: 'image-pair',             left: { src, alt, caption? }, right: { src, alt, caption? } }
@@ -21,6 +23,13 @@ const projects = [
     category: 'Urban Design',
     location: 'Seoul, Korea',
     thumbnail: '/images/projects/negotiation-city/cover.webp',
+    team: 'Hyeonguk Jeon, Soyun Park, Inseo Cho',
+    recognition: [
+      'Grand Prize — 2024 Urban Design Works Exhibition, Urban Design Institute of Korea',
+      'Honorable Mention — Form Follows Life, Non Architecture (2024)',
+      'Honorable Mention — Infinite Realities 2024, Archiol Competitions',
+      'Published in Robust Compact City, SNU Urban Design Studio 1 (2024)',
+    ],
     description:
       "Negotiation City explores the contested boundaries between public and private space in Seoul's rapidly transforming urban fabric. The project proposes a series of negotiated thresholds between institutions, residents, and infrastructure.",
     sections: [
@@ -158,11 +167,15 @@ const projects = [
     id: 1,
     slug: 'yongsan-riverway',
     title: 'Yongsan Riverway',
-    year: '2023',
+    year: '2024',
     program: 'Urban Design',
     category: 'Urban Design',
     location: 'Seoul, Korea',
     thumbnail: '/images/projects/yongsan-riverway/cover.webp',
+    team: 'Hyeonguk Jeon, Sanghoon Byun',
+    recognition: [
+      'Excellence Award — 2nd Urban Design Works Exhibition, Urban Design Institute of Korea (2025)',
+    ],
     description:
       'Yongsan Riverway reimagines the post-industrial waterfront of Yongsan as a continuous ecological corridor linking the Han River to the city center, utilizing district waste heat and data center integration.',
     sections: [
@@ -347,6 +360,10 @@ const projects = [
     category: 'Architecture',
     location: 'Seoul, Korea',
     thumbnail: '/images/projects/living-loop/main_render.webp',
+    recognition: [
+      'Exhibited — UIA 2023 Copenhagen Global Student Summit',
+      'Paper — Proceedings of the Design Conference of AIK, 2023 Vol.41 No.2',
+    ],
     description:
       'Living Loop is a sustainable apartment prototype that integrates high-density collective housing with decentralized waste-to-energy infrastructure, proposing a circular ecology for Central Seoul.',
     sections: [
@@ -874,6 +891,200 @@ const projects = [
     ],
   },
   {
+    id: 7,
+    slug: 'data-center-frontage',
+    title: 'Urban Data Center Frontages',
+    year: '2026',
+    program: 'Research / Street-View Segmentation',
+    category: 'Research',
+    location: 'Seoul, Korea',
+    thumbnail: '/images/projects/data-center-frontage/slide_08.webp',
+    recognition: [
+      'Outstanding Paper Award — Urban Design Institute of Korea, 2026 Fall Conference',
+    ],
+    description:
+      'How do data centers meet the street? This study compares the eye-level boundary of standalone data centers in Seoul with the adjacent parcels on the same street, using continuous pedestrian-view video and image segmentation.',
+    sections: [
+      // 1. Title slide (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/slide_01.webp',
+        alt: 'Title slide — Comparing the pedestrian environment at urban data center frontages with adjacent parcels',
+        size: 'full',
+      },
+
+      // 2. Background
+      {
+        type: 'text',
+        heading: 'Background',
+        body: 'Data centers house servers, storage, network, power and cooling equipment. In Korea, facilities with more than 500㎡ of server-room floor area grew from 52 in 2000 to 165 in 2024, and the IEA projects global data center electricity demand to rise from about 415 TWh in 2024 to about 945 TWh by 2030. The growth is uneven: 99 of the 165 facilities (60%) sit in the capital region.\n\nIn Seoul, 42 data centers are in operation — 27 of them on standalone parcels — and 8 more are planned or under construction, spread over 14 districts. The same type of facility is registered under four different building uses across five zoning districts, so building use alone cannot flag a data center for review.',
+      },
+
+      // 3. Growth & distribution (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/slide_02.webp',
+          alt: 'Growth of data centers and power demand in Korea',
+          caption: 'Growth of data centers in Korea and their concentration in the capital region.',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/slide_03.webp',
+          alt: 'Data centers and substations in Seoul',
+          caption: 'Data centers and substations in Seoul (as of September 2026).',
+        },
+      },
+
+      // 4. Zoning & street edge (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/slide_04.webp',
+          alt: 'Zoning districts and registered building uses of the analysed data centers',
+          caption: 'Five zoning districts, four registered building uses.',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/slide_05.webp',
+          alt: 'Data center and adjacent apartment on Eonju-ro, Nonhyeon',
+          caption: 'Same street, different edge — Eonju-ro, Nonhyeon.',
+        },
+      },
+
+      // 5. Policy gap
+      {
+        type: 'text',
+        heading: 'The Gap in the Debate',
+        body: "Current policy discussions — from the Seoul Metropolitan Council, the council of district mayors and individual district offices — focus on where data centers may locate and on the conditions for permits. How the facility's boundary meets the street is not among the review items. Even in Sangam DMC, where the district unit plan was amended to admit data centers, only the designated use changed; the provisions on the street were left as they were.",
+      },
+
+      // 6. Research question
+      {
+        type: 'text',
+        heading: 'Research Question',
+        body: "The study compares the street conditions recorded from the pedestrian's viewpoint at the frontages of standalone data centers in Seoul with the adjacent-parcel segments of the same street. Rather than assuming the frontage is a negative landscape, it describes each frontage along four dimensions: visual boundary, entrance and dwelling relations, pedestrian space, and urban-fabric context.",
+      },
+
+      // 7. Aim & framework (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/slide_06.webp',
+          alt: 'Research aim, scope and method',
+          caption: 'Research aim, scope and method.',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/slide_07.webp',
+          alt: 'Units of analysis in previous studies and the four dimensions of the street frontage',
+          caption: 'Previous studies by unit of analysis, and the four dimensions of the frontage.',
+        },
+      },
+
+      // 8. Method
+      {
+        type: 'text',
+        heading: 'Method',
+        body: 'From a working list of 51 facilities, 27 operating standalone parcels were identified, and 24 were retained after excluding sites that share a parcel, such as a university campus or an airport. The 24 sites were grouped by the dominant ground-floor use of their neighbours — office and neighbourhood commercial (14), industrial (7) and residential (3) — and a pilot survey covered seven frontages at LG U+ Nonhyeon (DC-08) and SKB Seocho (DC-20).\n\nWith a camera fixed at 1.5 m eye level, each adjacent–data center–adjacent stretch was filmed in one continuous walk and sampled every 5 m (367 frames). Mask2Former (Mapillary Vistas) and SAM 3 segmented each frame into six boundary categories. Openness is glass and entrances plus shopfronts and signage; closure is fences and railings plus opaque walls, boundary walls and louvres.',
+      },
+
+      // 9. 24 sites (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/slide_08.webp',
+        alt: 'Urban context maps of the 24 analysed data centers',
+        size: 'full',
+        caption: 'Urban context within 500 m of the 24 analysed data centers.',
+      },
+
+      // 10. Typology & workflow (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/slide_09.webp',
+          alt: 'Site selection and frontage types by adjacent ground-floor use',
+          caption: 'Site selection and the three frontage types.',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/slide_10.webp',
+          alt: 'Pedestrian-view video capture and segmentation workflow',
+          caption: 'Pedestrian-view video and segmentation workflow.',
+        },
+      },
+
+      // 11. Segmentation per 5m segment (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/slide_11.webp',
+        alt: 'Segmented eye-level boundary bands per 5 m segment',
+        size: 'full',
+        caption: 'Eye-level boundary band (1.2–2.5 m) segmented per 5 m — data center frontage against adjacent parcels.',
+      },
+
+      // 12. Pilot survey (Medium centered)
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/slide_12.webp',
+        alt: 'Pilot survey frontages and walking routes',
+        size: 'medium',
+        caption: 'Pilot survey: 7 frontages, 367 frames.',
+      },
+
+      // 13. Findings
+      {
+        type: 'text',
+        heading: 'Findings',
+        body: 'Along the data center segments, openness — glass, entrances and shopfronts — fell to 0.7–6.2%, against 2.6–50.1% on the adjacent parcels of the same street and 44.3–46.2% on an ordinary street opposite. Closure by fences, railings and opaque walls was higher at the data center in five of the seven frontages. On site, planting along the data centers worked as one more screen, hiding equipment and the building base.',
+      },
+
+      // 14. Boundary composition (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/slide_13.webp',
+        alt: 'Composition of the eye-level boundary for each frontage',
+        size: 'full',
+        caption: 'Composition of the eye-level boundary, frontage by frontage.',
+      },
+
+      // 15. Openness vs closure (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/slide_14.webp',
+        alt: 'Openness and closure of data center segments compared with adjacent parcels',
+        size: 'full',
+        caption: 'Openness and closure: data center segments against adjacent parcels and the street opposite.',
+      },
+
+      // 16. Conclusion quote
+      {
+        type: 'quote',
+        body: 'The question is not whether to keep data centers out, but how large parcels should be made to handle the edge where they meet the street.',
+        attribution: 'Conclusion',
+      },
+
+      // 17. Implications & next steps
+      {
+        type: 'text',
+        heading: 'Implications',
+        body: 'The share of each boundary category at ground level, the length of continuous closed edges and the position of pedestrian entrances could become review items in architectural deliberation.\n\nNext steps: extend the analysis from the seven pilot frontages to all 24 sites and classify frontage types; validate the segmentation against ground-truth labels and measure sidewalk widths and wall heights on site; and survey how pedestrians perceive these streets.',
+      },
+
+      // 18. Conclusion slide (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/slide_15.webp',
+        alt: 'Conclusions and further research',
+        size: 'full',
+        caption: 'Conclusions and further research.',
+      },
+
+      // 19. Publication
+      {
+        type: 'text',
+        heading: 'Publication',
+        body: 'Presented at the 2026 Urban Design Institute of Korea Fall Conference (session: Outdoor & Public Space 2) on 17 October 2026 and awarded an Outstanding Paper Award.\n\nOriginal title: 도심 데이터센터 접면의 보행환경과 인접 필지 비교 — 가로뷰 세그멘테이션을 이용한 서울 사례 분석. Co-authored with Prof. Justin Lim Heejoon, Graduate School of Environmental Studies, Seoul National University.',
+      },
+    ],
+  },
+  {
     id: 5,
     slug: 'foreigner-visitation-analysis',
     title: 'Urban Program & Foreigner Visitation Analysis',
@@ -1112,6 +1323,772 @@ const projects = [
           alt: 'Pedestrian flow and entrance plaza connection render',
           caption: 'Pedestrian Flow & Entrance Plaza Connection.',
         }
+      },
+    ],
+  },
+  {
+    id: 8,
+    slug: 'garden-of-knowledge',
+    title: 'Garden of Knowledge',
+    year: '2025',
+    program: 'Exhibition Pavilion / Adaptive Reuse',
+    category: 'Architecture',
+    location: 'Pavia, Italy',
+    team: 'Team AWESOMEKINGSEJONG',
+    thumbnail: '/images/projects/garden-of-knowledge/cover.webp',
+    recognition: [
+      'Honorable Mention — Garden of Knowledge, Call for Ideas 2025, Young Architects Competitions',
+    ],
+    description:
+      'A modular, perforated vault system for the Horti of the Almo Collegio Borromeo in Pavia, extending the arches of the historic buildings into transparent exhibition spaces that open onto the park.',
+    sections: [
+      // 1. Hero render (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/garden-of-knowledge/cover.webp',
+        alt: 'Perforated vault pavilion along the lawn of the Horti',
+        size: 'full',
+      },
+
+      // 2. Concept
+      {
+        type: 'text',
+        heading: 'Concept',
+        body: 'Our design draws inspiration from the elegant arch structures of the existing buildings within the Horti area, aiming to create a seamless dialogue between the historic architecture and the surrounding park. The proposed intervention introduces a modular, perforated vault system designed to enhance visual openness while maintaining structural integrity.\n\nThis transparency allows the exhibition spaces to interact with both the built environment and the natural landscape, encouraging a sense of continuity rather than division.',
+      },
+
+      // 3. Master plan (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/garden-of-knowledge/masterplan.webp',
+        alt: 'Master plan of the college and the Horti',
+        size: 'full',
+        caption: 'Master plan — the college buildings and the Horti.',
+      },
+
+      // 4. Vault system (Image Left, Text Right)
+      {
+        type: 'image-left-text-right',
+        heading: 'A Reversible Vault',
+        body: 'The modular vault system, consisting of easily assembled and disassembled columns and roofs, is engineered for maximum adaptability. It respects the principles of sustainability and reversibility set out in the competition brief and keeps disruption to the historic fabric of the site to a minimum.\n\nJoints connect the columns and carry loads between pillars and roof; bolts fasten the components securely while keeping them easy to take apart.',
+        image: {
+          src: '/images/projects/garden-of-knowledge/concept_vault.webp',
+          alt: 'Exploded axonometric of the roof grid and the cruciform pillar',
+          caption: 'Concept — 01 roof grid and 02 pillar, connected by joints and bolts.',
+        },
+      },
+
+      // 5. Plans (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/garden-of-knowledge/plan_ground.webp',
+          alt: 'Ground floor plan',
+          caption: 'Ground floor plan (1:200).',
+        },
+        right: {
+          src: '/images/projects/garden-of-knowledge/plan_first.webp',
+          alt: 'First floor plan',
+          caption: 'First floor plan (1:200).',
+        },
+      },
+
+      // 6. Section (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/garden-of-knowledge/section.webp',
+        alt: 'Section through the college building and the vault pavilion',
+        size: 'full',
+        caption: 'Section — entrance, reception and hall in the existing building; the exhibition vault opens onto the plaza towards the Horti.',
+      },
+
+      // 7. Light and shadow
+      {
+        type: 'text',
+        heading: 'Light and Shadow',
+        body: 'The perforated design introduces a play of light and shadow, creating spaces that change throughout the day. Reimagined as inviting, flexible areas, the exhibition spaces can host diverse activities and events.',
+      },
+
+      // 8. Views (Row of three)
+      {
+        type: 'image-row',
+        aspect: 'original',
+        images: [
+          {
+            src: '/images/projects/garden-of-knowledge/view_garden.webp',
+            alt: 'View from the garden under the vault',
+            caption: 'From the garden',
+          },
+          {
+            src: '/images/projects/garden-of-knowledge/view_gallery.webp',
+            alt: 'Exhibition space under the perforated vault',
+            caption: 'Exhibition vault',
+          },
+          {
+            src: '/images/projects/garden-of-knowledge/view_interior.webp',
+            alt: 'Interior with vault structure and gallery level',
+            caption: 'Interior',
+          },
+        ],
+      },
+
+      // 9. Vision quote
+      {
+        type: 'quote',
+        body: 'A transparent and inclusive platform that celebrates art, nature, and cultural exchange.',
+        attribution: 'Garden of Knowledge',
+      },
+
+      // 10. Closing + recognition
+      {
+        type: 'text',
+        heading: 'Recognition',
+        body: 'Through a careful blend of the historic, the natural and the contemporary, the design aims to embody the spirit of the Horti and redefine its role within the city of Pavia.\n\nHonorable Mention, Garden of Knowledge — Call for Ideas 2025, Young Architects Competitions (YAC). The jury included Kazuyo Sejima (SANAA), Shigeru Ban Architects Europe, Carmody Groarke and Amelia Tavella Architects.',
+      },
+    ],
+  },
+  {
+    id: 9,
+    slug: 'logistics-future-city',
+    title: 'Logistics-Based Future City',
+    year: '2025',
+    program: 'Urban Design / Master Plan',
+    category: 'Professional Work',
+    location: 'Lviv, Ukraine',
+    role: '3D modeling & rendering (D5), GRUNDOT internship',
+    thumbnail: '/images/projects/logistics-future-city/aerial.webp',
+    description:
+      "A new model for Ukraine's reconstruction: a master plan for a logistics-based town in Lviv, where a logistics center anchors housing, agrivoltaic farmland and community facilities for education and job training.",
+    sections: [
+      // 1. Aerial (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/logistics-future-city/aerial.webp',
+        alt: 'Aerial view of the Logistics-Based Future City master plan',
+        size: 'full',
+      },
+
+      // 2. Overview
+      {
+        type: 'text',
+        heading: 'A New Model for Reconstruction',
+        body: "Logistics-Based Future City proposes a new model for Ukraine's reconstruction on a site in Lviv. A large logistics center sits at the heart of the plan, surrounded by low-rise residential blocks with solar roofs, farmland with an agrivoltaic system, and community facilities for education and job training.\n\nThis was professional work during my internship at GRUNDOT, where I built the 3D model and produced the renderings in D5 Render.",
+      },
+
+      // 3. Logistics center (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/logistics-future-city/logistics_center.webp',
+        alt: 'Logistics center with loading docks under a canopy',
+        size: 'full',
+        caption: 'Logistics center — loading docks under a long canopy, with solar panels along the road.',
+      },
+
+      // 4. Residential (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/logistics-future-city/residential.webp',
+          alt: 'Residential courtyard with playground and seating',
+          caption: 'Residential courtyard.',
+        },
+        right: {
+          src: '/images/projects/logistics-future-city/residential_winter.webp',
+          alt: 'Residential courtyard covered in snow',
+          caption: 'The same courtyard in winter.',
+        },
+      },
+
+      // 5. Agriculture & community (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/logistics-future-city/agriculture.webp',
+          alt: 'Farmland with an agrivoltaic system',
+          caption: 'Agriculture with an agrivoltaic system.',
+        },
+        right: {
+          src: '/images/projects/logistics-future-city/community.webp',
+          alt: 'Community facilities between solar-roofed buildings',
+          caption: 'Community facilities for education and job training.',
+        },
+      },
+    ],
+  },
+  {
+    id: 10,
+    slug: 'hub-and-network',
+    title: 'Hub & Network',
+    year: '2022',
+    program: 'Urban Design (Urban Regeneration)',
+    category: 'Urban Design',
+    location: 'Sagang-ri, Hwaseong, Korea',
+    thumbnail: '/images/projects/hub-and-network/cover.webp',
+    description:
+      'Regen Sagang, Regen Songsan — regenerating a declining market town by linking grape farms, agricultural research and the market into one local cycle.',
+    sections: [
+      // 1. Hero aerial (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/hub-and-network/cover.webp',
+        alt: 'Aerial view of Sagang Market with the agricultural lab, Re-gen Village and Sagang Studio',
+        size: 'full',
+      },
+
+      // 2. Context
+      {
+        type: 'text',
+        heading: 'Regen Sagang, Regen Songsan',
+        body: "Once Songsan Green City is built to the north, Sagang Market can no longer compete with the new town in its old role as the town center. Site visits and interviews showed that the merchants' trade network is closely tied to the grape and produce farms around it. Rather than creating a new commercial district, I saw extending this working relationship between producers and merchants as the starting point for regenerating the market.",
+      },
+
+      // 3. Hub program (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/hub-and-network/hub_program.webp',
+        alt: 'Hub program diagram for housing, commerce, education and transportation',
+        size: 'full',
+        caption: 'Hub program — programs to improve housing, activate commerce, foster education and improve transportation across the district.',
+      },
+
+      // 4. Team research
+      {
+        type: 'text',
+        heading: 'A Network of Hubs',
+        body: 'In the fourth-year urban design studio, the research and the overall direction for the district were developed as a team, and each member then designed one part of the network. My part focused on Sagang Market and the agricultural economy around it.\n\nThe interior of the market, apart from the seafood center along the main road, has seen a marked decline. Many vendors and residents hope to revive it around key local products such as grapes and other agricultural specialties that were once important sources of income.',
+      },
+
+      // 5. Regeneration process 1–2 (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/hub-and-network/process_1.webp',
+          alt: 'Process 1 — demolition of the deteriorated canopy',
+          caption: '1 — Demolition of the deteriorated canopy.',
+        },
+        right: {
+          src: '/images/projects/hub-and-network/process_2.webp',
+          alt: 'Process 2 — natural light and clear views along the market streets',
+          caption: '2 — Natural light and clear visibility improve access.',
+        },
+      },
+
+      // 6. Regeneration process 3–4 (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/hub-and-network/process_3.webp',
+          alt: 'Process 3 — renovation and demolition of deteriorated low-rise buildings',
+          caption: '3 — Renovation and demolition of highly deteriorated low-rise buildings.',
+        },
+        right: {
+          src: '/images/projects/hub-and-network/process_4.webp',
+          alt: 'Process 4 — consolidated parcels for the new programs',
+          caption: '4 — Parcel consolidation secures a new site for Re-gen Village.',
+        },
+      },
+
+      // 7. Proposal
+      {
+        type: 'text',
+        heading: 'Production, Research, Sales',
+        body: 'The Songsan area is a major grape-growing region but lacks a research base. A research facility for crop quality and cultivation sits next to the market, with a residential complex combining housing and growing space for incoming researchers. In the market, vacant lots left by clearing old low-rise buildings, and the rooftops, host flexible modules for experience and rest. The agricultural lab, the residential complex and the market studio link production, research and sales into a cycle within the region.',
+      },
+
+      // 8. Master plan (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/hub-and-network/masterplan.webp',
+        alt: 'Master plan with S-Agriculture Lab, Re-gen Village and Sagang Studio',
+        size: 'full',
+        caption: 'Master plan — S-Agriculture Lab, Re-gen Village and Sagang Studio.',
+      },
+
+      // 9. S-Agriculture Lab (Text Left, Image Right)
+      {
+        type: 'text-left-image-right',
+        heading: 'S-Agriculture Lab',
+        body: 'A research facility for crop quality and cultivation, set beside the market so that research, growers and merchants work side by side. A botanical garden and glass greenhouses open the research to visitors.',
+        image: {
+          src: '/images/projects/hub-and-network/lab_siteplan.webp',
+          alt: 'S-Agriculture Lab site plan',
+          caption: 'S-Agriculture Lab — site plan.',
+        },
+      },
+
+      // 10. Lab plans (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/hub-and-network/lab_plan_1f.webp',
+          alt: 'S-Agriculture Lab first floor plan',
+          caption: 'S-Agriculture Lab — 1st floor plan.',
+        },
+        right: {
+          src: '/images/projects/hub-and-network/lab_plan_2f.webp',
+          alt: 'S-Agriculture Lab second floor plan',
+          caption: 'S-Agriculture Lab — 2nd floor plan.',
+        },
+      },
+
+      // 11. Lab renders (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/hub-and-network/lab_garden.webp',
+          alt: 'Botanical garden inside the agricultural lab',
+          caption: 'Botanical garden.',
+        },
+        right: {
+          src: '/images/projects/hub-and-network/lab_greenhouse.webp',
+          alt: 'Glass greenhouse with cultivation beds',
+          caption: 'Glass greenhouse.',
+        },
+      },
+
+      // 12. Re-gen Village (Image Left, Text Right)
+      {
+        type: 'image-left-text-right',
+        heading: 'Re-gen Village',
+        body: 'A residential model for incoming researchers that allows them to cultivate and harvest local crops themselves, combining housing with growing space.',
+        image: {
+          src: '/images/projects/hub-and-network/village_siteplan.webp',
+          alt: 'Re-gen Village site plan',
+          caption: 'Re-gen Village — site plan.',
+        },
+      },
+
+      // 13. Re-gen Village render (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/hub-and-network/village.webp',
+        alt: 'Re-gen Village street with glass greenhouses',
+        size: 'full',
+        caption: 'Re-gen Village — houses and glass greenhouses along a shared street.',
+      },
+
+      // 14. Sagang Studio (Text Left, Image Right)
+      {
+        type: 'text-left-image-right',
+        heading: 'Sagang Studio',
+        body: 'By consolidating roof space, Sagang Market gains places for visitors to experience local specialties and rest, with experience studios offering programs in agriculture, leisure and relaxation.',
+        image: {
+          src: '/images/projects/hub-and-network/studio.webp',
+          alt: 'Public steps and studios at Sagang Market',
+          caption: 'Sagang Studio — a public stair and experience studios in the market.',
+        },
+      },
+
+      // 15. Studio modules (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/hub-and-network/studio_modules_1.webp',
+          alt: 'Experience studio modules, set one',
+          caption: 'Flexible modules for experience and rest (1/2).',
+        },
+        right: {
+          src: '/images/projects/hub-and-network/studio_modules_2.webp',
+          alt: 'Experience studio modules, set two',
+          caption: 'Flexible modules for experience and rest (2/2).',
+        },
+      },
+    ],
+  },
+  {
+    id: 11,
+    slug: 'the-alley',
+    title: 'The Alley: Warm and Full of Life',
+    year: '2022',
+    program: 'Housing / Competition',
+    category: 'Architecture',
+    location: 'Seongsu-dong, Seoul, Korea',
+    thumbnail: '/images/projects/the-alley/exterior_1.webp',
+    description:
+      "A house that brings the alley's jeong — the warmth between neighbours — and its everyday variety indoors. Entry to the Junglim Student Architecture Competition 2022.",
+    sections: [
+      // 1. Hero exterior (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/the-alley/exterior_1.webp',
+        alt: 'Exterior perspective of the house on Seoul Forest-gil',
+        size: 'full',
+      },
+
+      // 2. Question
+      {
+        type: 'text',
+        heading: 'What Is Korean Identity?',
+        body: 'The Junglim Student Architecture Competition asked what defines Korean architecture, and the project answered with the alley. In the past, alleys were not just pathways but the living rooms of a neighbourhood: neighbours sat on wooden benches to talk, children ran and played, and families shared side dishes. That warmth between neighbours is what Koreans call jeong.\n\nPeople still seek out the alleys of Hongdae, Seochon and Seongsu for their distinct atmospheres and the shops they can wander between. The project began by bringing the jeong and everyday variety of the alley into the house.',
+      },
+
+      // 3. Past and present (Text Left, Image Right)
+      {
+        type: 'text-left-image-right',
+        heading: 'Past and Present Alleys',
+        body: "In the 1970s, alleys were collective spaces of community, filled with the joys and sorrows of daily life from morning to night. Today's alleys are hubs of diverse content: popular spots change over time, but people keep returning to alleys for unique shops and atmospheres that large commercial centres cannot offer.",
+        image: {
+          src: '/images/projects/the-alley/past_present.webp',
+          alt: 'Axonometric comparison of alleys in the 1970s and the 2020s',
+          caption: '1970s and 2020s — from collective spaces of community to hubs of diverse content.',
+        },
+      },
+
+      // 4. Layering (Image Left, Text Right)
+      {
+        type: 'image-left-text-right',
+        heading: 'Layering',
+        body: "Most homes follow the same layering: rooms around the living room, then a service area or yard, then the street. Between these familiar layers the house inserts new ones — A spaces for each family member's hobbies, B spaces where the family meets, and C spaces where neighbours and passers-by can stay.",
+        image: {
+          src: '/images/projects/the-alley/layering.webp',
+          alt: 'Conventional housing layers compared with the new layering',
+          caption: 'Conventional layering, and the new layering with A, B and C spaces.',
+        },
+      },
+
+      // 5. Activities (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/the-alley/programs.webp',
+        alt: 'Exploded view of everyday activities brought into the house',
+        size: 'full',
+        caption: 'Everyday activities gathered from the alley and the home.',
+      },
+
+      // 6. Mass process (Row of four)
+      {
+        type: 'image-row',
+        aspect: 'original',
+        images: [
+          {
+            src: '/images/projects/the-alley/mass_1.webp',
+            alt: 'Mass process 1 — a new alley',
+            caption: 'Alley',
+          },
+          {
+            src: '/images/projects/the-alley/mass_2.webp',
+            alt: 'Mass process 2 — A rooms and bedrooms',
+            caption: 'A Room & Bedroom',
+          },
+          {
+            src: '/images/projects/the-alley/mass_3.webp',
+            alt: 'Mass process 3 — living room',
+            caption: 'Living Room',
+          },
+          {
+            src: '/images/projects/the-alley/mass_4.webp',
+            alt: 'Mass process 4 — B and C rooms',
+            caption: 'B Room & C Room',
+          },
+        ],
+      },
+
+      // 7. Mass design
+      {
+        type: 'text',
+        heading: 'Mass Design',
+        body: "1. Alley — a new alley is opened through the existing roads.\n\n2. A room & bedroom — A rooms, dedicated to family members' hobbies, line the alley so that passers-by can see the activities inside.\n\n3. Living room — the living room connects to each bedroom, encouraging interaction among family members.\n\n4. B & C rooms — spaces for family members and local residents to relax and talk, next to the living room and the yard.",
+      },
+
+      // 8. Site (Text Left, Image Right)
+      {
+        type: 'text-left-image-right',
+        heading: 'Site',
+        body: 'The site is on Seoul Forest-gil in Seongsu-dong, where detached houses and red-brick buildings from the 1970s and 80s remain. A new alley links the two existing alleys, and the C space at its edge invites encounters with neighbours.',
+        image: {
+          src: '/images/projects/the-alley/site.webp',
+          alt: 'Site photographs and map of Seoul Forest-gil, Seongsu-dong',
+          caption: 'Seoul Forest-gil, Seongsu-dong.',
+        },
+      },
+
+      // 9. Site plan (Medium centered)
+      {
+        type: 'image',
+        src: '/images/projects/the-alley/siteplan.webp',
+        alt: 'Site plan',
+        size: 'medium',
+        caption: 'Site plan.',
+      },
+
+      // 10. 1F plan (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/the-alley/plan_1f.webp',
+        alt: 'First floor plan',
+        size: 'full',
+        caption: '1st floor plan.',
+      },
+
+      // 11. 2F & 3F plans (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/the-alley/plan_2f.webp',
+          alt: 'Second floor plan',
+          caption: '2nd floor plan.',
+        },
+        right: {
+          src: '/images/projects/the-alley/plan_3f.webp',
+          alt: 'Third floor plan',
+          caption: '3rd floor plan.',
+        },
+      },
+
+      // 12. Axonometric (Text Left, Image Right)
+      {
+        type: 'text-left-image-right',
+        heading: 'Seeing Each Other',
+        body: 'Slit windows open as many connections as possible, so that residents can see and interact with one another. Rooms follow the layering hierarchy: private rooms sit on the sides and lower levels, while hobby spaces are placed next to the shared areas.',
+        image: {
+          src: '/images/projects/the-alley/axon.webp',
+          alt: 'Exploded axonometric of the house',
+          caption: 'Exploded axonometric.',
+        },
+      },
+
+      // 13. Section A-A' (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/the-alley/section_aa.webp',
+        alt: 'Section A-A',
+        size: 'full',
+        caption: 'Section A–A′.',
+      },
+
+      // 14. Sections B-B' & C-C' (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/the-alley/section_bb.webp',
+          alt: 'Section B-B',
+          caption: 'Section B–B′.',
+        },
+        right: {
+          src: '/images/projects/the-alley/section_cc.webp',
+          alt: 'Section C-C',
+          caption: 'Section C–C′.',
+        },
+      },
+
+      // 15. Front elevation (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/the-alley/elev_front.webp',
+        alt: 'Front elevation',
+        size: 'full',
+        caption: 'Front elevation.',
+      },
+
+      // 16. Side elevations (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/the-alley/elev_left.webp',
+          alt: 'Left elevation',
+          caption: 'Left elevation.',
+        },
+        right: {
+          src: '/images/projects/the-alley/elev_right.webp',
+          alt: 'Right elevation',
+          caption: 'Right elevation.',
+        },
+      },
+
+      // 17. Exterior & living room (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/the-alley/exterior_2.webp',
+          alt: 'Children playing in the covered space between the alley and the house',
+          caption: 'The threshold between the alley and the house.',
+        },
+        right: {
+          src: '/images/projects/the-alley/interior_living.webp',
+          alt: 'Living room with a game table',
+          caption: 'Living room — a game table for the family.',
+        },
+      },
+
+      // 18. Interiors (Row of three)
+      {
+        type: 'image-row',
+        aspect: 'original',
+        images: [
+          {
+            src: '/images/projects/the-alley/interior_bedroom.webp',
+            alt: 'Private bedroom',
+            caption: 'Private bedroom',
+          },
+          {
+            src: '/images/projects/the-alley/interior_greenhouse.webp',
+            alt: 'A room used as a greenhouse',
+            caption: 'A room — greenhouse',
+          },
+          {
+            src: '/images/projects/the-alley/interior_exercise.webp',
+            alt: 'A room used for exercise',
+            caption: 'A room — exercise',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 12,
+    slug: 'motor-city',
+    title: 'Motor City',
+    year: '2021',
+    program: 'Mixed-Use (Exhibition, Office, Commercial, EV Parking)',
+    category: 'Architecture',
+    location: 'Seongsu-dong, Seoul, Korea',
+    thumbnail: '/images/projects/motor-city/section_perspective.webp',
+    recognition: [
+      'Nominated — Mobility Hub Idea Competition, Seoul Metropolitan Government (2021)',
+    ],
+    description:
+      "A mobility hub in Seongsu where electric cars, e-scooters and bicycles meet residents' daily life — crossing ramps thread exhibition, rest and community spaces around charging and repair.",
+    sections: [
+      // 1. Hero section perspective (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/motor-city/section_perspective.webp',
+        alt: 'Section perspective of Motor City with ramps, atrium and EV parking',
+        size: 'full',
+      },
+
+      // 2. Introduction
+      {
+        type: 'text',
+        heading: 'Mobility Hub in Seongsu',
+        body: "As electric cars, e-scooters and bicycles multiply, the spaces needed to charge, repair and store them are changing. I focused on the time spent waiting to charge and on the points where different modes meet. Building on Seongsu's history of car repair and manufacturing, I designed a facility that hosts new mobility together with residents' daily life.",
+      },
+
+      // 3. Site condition (Text Left, Image Right)
+      {
+        type: 'text-left-image-right',
+        heading: 'Seongsu, Future Mobility Mecca',
+        body: 'Seongsu-dong began as a municipal car maintenance area and later became home to the headquarters of major car companies such as Hyundai, Kia and BMW. The area now hosts flagship stores and service centers for brands like Kia EV6, Jeep, Ferrari and Nissan, along with numerous repair shops and accessory stores.\n\nBuilding on this automotive heritage, the site is envisioned as a central hub for future mobility, supporting electric vehicles, scooters and bicycles. Visitors not only charge their vehicles but also enjoy exhibitions, places to rest and community spaces while they wait.',
+        image: {
+          src: '/images/projects/motor-city/site_condition.webp',
+          alt: 'Map of automotive facilities around the site in Seongsu-dong',
+          caption: 'Site condition — automotive facilities around the site.',
+        },
+      },
+
+      // 4. Mass design unit (Image Left, Text Right)
+      {
+        type: 'image-left-text-right',
+        heading: 'Mass Design Unit',
+        body: 'With 45-degree diagonal parking and one-way roads, the road narrows from 6,000 mm to 3,500 mm, freeing 2,500 mm on the parking floor for program space. EV roads with charging run below, mobility roads for bicycles and scooters run above, and program buildings line the route — a unit that needs a slope to go down.',
+        image: {
+          src: '/images/projects/motor-city/mass_design_unit.webp',
+          alt: 'Mass design unit with EV road, mobility road and program buildings',
+          caption: 'Mass design unit — people road, mobility road, EV road and program buildings.',
+        },
+      },
+
+      // 5. Mass process (Row of four)
+      {
+        type: 'image-row',
+        aspect: 'original',
+        images: [
+          {
+            src: '/images/projects/motor-city/mass_process_1.webp',
+            alt: 'Mass process 1 — car road',
+            caption: 'Car Road',
+          },
+          {
+            src: '/images/projects/motor-city/mass_process_2.webp',
+            alt: 'Mass process 2 — bike and scooter road',
+            caption: 'Bike & Scooter',
+          },
+          {
+            src: '/images/projects/motor-city/mass_process_3.webp',
+            alt: 'Mass process 3 — program mass',
+            caption: 'Program Mass',
+          },
+          {
+            src: '/images/projects/motor-city/mass_process_4.webp',
+            alt: 'Mass process 4 — structure and handrails',
+            caption: 'Structure & Handrails',
+          },
+        ],
+      },
+
+      // 6. Mass process text
+      {
+        type: 'text',
+        heading: 'Mass Process',
+        body: '1. Car road — a one-way road 3,500 mm wide, made possible by 45-degree parking.\n\n2. Bike & scooter — e-bikes and scooters weave through the roads up to the rooftop playground, with varied views and programs along the way.\n\n3. Program mass — outside the main EV roads, exhibitions, showrooms and lounges serve people waiting for their vehicles to charge.\n\n4. Structure & handrails — profiles that express the identity of a future mobility hub give the facade its character.',
+      },
+
+      // 7. Crossing ramps
+      {
+        type: 'text',
+        heading: 'Crossing Ramps',
+        body: "Car and personal-mobility routes are separated, and exhibition, rest and community spaces surround charging and repair. The form follows the slope of the ramps, and the crossing ramps connect each floor's programs. Public terraces between the routes let visitors use indoor and outdoor space while charging — a mobility hub joined with the neighbourhood's cultural and rest spaces.",
+      },
+
+      // 8. 1F plan (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/motor-city/plan_1f.webp',
+        alt: 'First floor plan',
+        size: 'full',
+        caption: '1st floor plan — car road, bike & scooter road and the exhibition & showroom atrium.',
+      },
+
+      // 9. 3F & roof plans (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/motor-city/plan_3f.webp',
+          alt: 'Third floor plan',
+          caption: '3rd floor plan.',
+        },
+        right: {
+          src: '/images/projects/motor-city/plan_roof.webp',
+          alt: 'Roof plan',
+          caption: 'Roof plan.',
+        },
+      },
+
+      // 10. Interiors (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/motor-city/interior_atrium.webp',
+          alt: 'Atrium with showroom and ramps',
+          caption: 'Atrium — while EVs charge, visitors spend time among showrooms and exhibitions of new cars and mobility.',
+        },
+        right: {
+          src: '/images/projects/motor-city/interior_playground.webp',
+          alt: 'Bike and scooter road leading to the playground and market',
+          caption: 'Playground & market — reached by the scooter and bike roads, a meeting place for mobility users that also hosts markets.',
+        },
+      },
+
+      // 11. Competition
+      {
+        type: 'text',
+        heading: 'Mobility Hub Idea Competition',
+        body: 'The concept was developed further for the Mobility Hub Idea Competition held by the Seoul Metropolitan Government, which called for ideas for an integrated transportation facility in Seoul. The entry was nominated in December 2021.',
+      },
+
+      // 12. Competition renders (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/motor-city/competition_aerial.webp',
+          alt: 'Competition version — the hub beside the railway',
+          caption: 'Competition version — the hub beside the railway.',
+        },
+        right: {
+          src: '/images/projects/motor-city/competition_interior.webp',
+          alt: 'Competition version — exhibition hall',
+          caption: 'Competition version — exhibition hall.',
+        },
       },
     ],
   },

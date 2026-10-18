@@ -329,6 +329,40 @@ export default function ProjectDetail() {
                   {project.location}
                 </p>
               </div>
+              {project.team && (
+                <div>
+                  <p className="font-inter text-[11px] font-medium uppercase tracking-[0.14em] text-ink-40">
+                    Team
+                  </p>
+                  <p className="mt-1 font-inter text-sm text-ink">
+                    {project.team}
+                  </p>
+                </div>
+              )}
+              {project.role && (
+                <div>
+                  <p className="font-inter text-[11px] font-medium uppercase tracking-[0.14em] text-ink-40">
+                    Role
+                  </p>
+                  <p className="mt-1 font-inter text-sm text-ink">
+                    {project.role}
+                  </p>
+                </div>
+              )}
+              {project.recognition?.length > 0 && (
+                <div>
+                  <p className="font-inter text-[11px] font-medium uppercase tracking-[0.14em] text-ink-40">
+                    Recognition
+                  </p>
+                  <ul className="mt-1 space-y-1">
+                    {project.recognition.map((item) => (
+                      <li key={item} className="font-inter text-sm text-ink">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
         </div>
