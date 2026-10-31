@@ -2320,6 +2320,180 @@ const projects = [
       },
     ],
   },
+  {
+    id: 14,
+    slug: 'crack-link',
+    title: 'Crack Link: From Public Area to Public Volume',
+    year: '2026',
+    program: 'Office + Retail + Public Space',
+    category: 'Architecture',
+    location: 'Seongsu-dong 2-ga, Seoul, Korea',
+    thumbnail: '/images/projects/crack-link/cover.webp',
+    description:
+      'A corporate block in Seongsu that starts from public space people can keep using even as tenants change — the ground path and upper gardens come first, and Galapagos explores where the Cracks go.',
+    sections: [
+      // 1. Hero render (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/crack-link/cover.webp',
+        alt: 'Louvered office building with garden terraces above a tree-lined public plaza',
+        size: 'full',
+      },
+
+      // 2. Overview
+      {
+        type: 'text',
+        heading: 'From Public Area to Public Volume',
+        body: 'In Seongsu, a growing number of brands that arrived as pop-ups are building headquarters and staying for the long term. Each building reflects its brand, yet the same pattern repeats — retail below, offices above — and public open space that only meets a required area ends up as leftover space around the building. This project starts from public space that people can keep using even as tenants change.\n\nThe ground-level path and the upper gardens were connected first, with corporate programs placed between them. A 50-year Frame and Crack are distinguished from Infill replaced every 5–10 years. Galapagos explored the placement of the Cracks, while the criteria and the final scheme were decided by the designer. Against a permitted FAR of 400%, corporate space is planned at 209%, leaving room for gardens and voids to continue through every floor.',
+      },
+
+      // 3. Corporate occupation
+      {
+        type: 'text',
+        heading: 'Corporate Occupation in Seongsu',
+        body: 'In Seongsu, more companies are buying buildings and land to build their own headquarters. Krafton bought the former E-mart site for ₩1.22 trillion for a headquarters due in 2028, Musinsa is planning a 12-story E4 after E1 and E2, and Sindoh added a ₩220.2 billion lot, won at auction in 2025, to its Seongsu block. The large offices on the map were completed after 2020 or are due by 2028, mostly with retail below and offices above. As companies stay longer, the streets and public spaces around them must change too.',
+      },
+
+      // 4. Occupation map (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/crack-link/occupation_map.webp',
+        alt: 'Axonometric map of Seongsu with corporate headquarters highlighted',
+        size: 'full',
+        caption: 'Corporate occupation in Seongsu — Sindoh (site), fashion brands and offices.',
+      },
+
+      // 5. Unlinked cracks (Text Left, Image Right)
+      {
+        type: 'text-left-image-right',
+        heading: 'Unlinked Cracks',
+        body: 'The 2.6㎢ around Seongsu was classified on the same basis, with open space and greenery drawn as circles by location and area. Together they cover 20.7% of the area (paving and vacant lots 12.4%, greenery 8.3%). The 18 spaces over 5,000㎡ make up about a third of that area, while 79% of the 1,387 spaces are under 300㎡. Given this scattered pattern, the site’s Crack is planned as a pedestrian link to the surrounding open spaces.',
+        image: {
+          src: '/images/projects/crack-link/open_space_dots.webp',
+          alt: 'Dot map of open space and greenery around Seongsu on satellite imagery',
+          caption: 'Open space (parking, vacant lots, yards) and greenery, drawn as circles by area.',
+        },
+      },
+
+      // 6. Open space segmentation (Image Left, Text Right)
+      {
+        type: 'image-left-text-right',
+        heading: 'Open Space Segmentation',
+        body: 'Satellite imagery of the site area was classified pixel by pixel into buildings, roads, greenery and open space. Open space, including parking and vacant lots, covers about 10% of the image and greenery about 9%. Comparing their locations and possible links set the layout of the public path (Crack) secured within the site.',
+        image: {
+          src: '/images/projects/crack-link/segmentation.webp',
+          alt: 'Segmentation of the site surroundings into roads, greenery and open space',
+          caption: 'Segmentation — roads, green and open space. Satellite imagery © Google.',
+        },
+      },
+
+      // 7. Zoning optimization
+      {
+        type: 'text',
+        heading: 'Zoning Optimization with AI',
+        body: 'Voids found in satellite images were linked into a public ground-floor path (Crack), and Galapagos explored the layout of Green (gardens) and Void across the remaining 105 cells. The criteria were daylight on the ground-floor path, distance between gardens and the program-to-void ratio. Shown are eight frames from the search and the final choice; the scores are example values that illustrate the evaluation.',
+      },
+
+      // 8. Search frames & score chart (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/crack-link/search_frames.webp',
+        alt: 'Eight zoning options from the Galapagos search with an overall fitness chart',
+        size: 'full',
+        caption: 'Frames 01–08 from the search; 08 was selected.',
+      },
+
+      // 9. From zoning to architecture
+      {
+        type: 'text',
+        heading: 'From Zoning to Architecture',
+        body: 'Circulation and programs were developed from Option 08. A library and exhibition/pop-up spaces line the public ground path, with offices above. Green became gardens and terraces, and Void became the atrium and grand stair linking the floors. The two images compare zoning and architecture from the same viewpoint.',
+      },
+
+      // 10. Zoning & architecture (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/crack-link/zoning_option08.webp',
+          alt: 'Final zoning, Option 08, with green and void cells on the site',
+          caption: 'Final zoning — Option 08.',
+        },
+        right: {
+          src: '/images/projects/crack-link/architecture_iso.webp',
+          alt: 'Axonometric of the building from the same viewpoint',
+          caption: 'Architecture — building plan.',
+        },
+      },
+
+      // 11. Architect's role (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/crack-link/role_diagram.webp',
+        alt: 'Diagram of the architect’s interventions alongside segmentation and the Galapagos search',
+        size: 'full',
+        caption: 'Architect’s role & responsibility in the AI era — the design goal, the criteria and the spatial design stay with the architect.',
+      },
+
+      // 12. Sindoh identity
+      {
+        type: 'text',
+        heading: 'Sindoh Identity — From Printing to Louvers',
+        body: 'Printing builds a surface by stamping the same lines and dots again and again. Drawing on Sindoh’s printing technology, thin louvers stand in a steady rhythm to form the façade, with spacing, rotation and twist controlling openness. At the public ground floor wide spacing opens views in and out; on the office floors a 15° rotation filters sun and views. Some louvers twist 90° along their height, so the CI color painted on one face appears depending on where you stand.',
+      },
+
+      // 13. Louvers (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/crack-link/louvers.webp',
+        alt: 'North façade louvers by floor with spacing, rotation, twist and CI colors',
+        size: 'full',
+        caption: 'North façade — louver spacing, rotation and twist by floor, and the four CI colors.',
+      },
+
+      // 14. Ground path & sky street (Text Left, Image Right)
+      {
+        type: 'text-left-image-right',
+        heading: 'Ground Path & Sky Street',
+        body: 'On the ground floor, a library, exhibitions and a café line the path that crosses the site; walking by, you see inside and can step straight into any space. The third floor links reading, seminar and making spaces along the open void and the sky street. From the ground path, stairs and terraces lead up to the public spaces above, so each floor’s programs and gardens can be used together.',
+        image: {
+          src: '/images/projects/crack-link/interior.webp',
+          alt: 'Atrium with a grand stair, bookshelves and a reader in the foreground',
+          caption: 'The atrium and grand stair of the open library.',
+        },
+      },
+
+      // 15. Plans (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/crack-link/plan_1f.webp',
+          alt: 'First floor plan',
+          caption: '1F plan.',
+        },
+        right: {
+          src: '/images/projects/crack-link/plan_3f.webp',
+          alt: 'Third floor plan',
+          caption: '3F plan.',
+        },
+      },
+
+      // 16. Section perspective (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/crack-link/section.webp',
+        alt: 'Section perspective through the site between Sindoh HQ and Sindoh-owned land',
+        size: 'full',
+        caption: 'Section perspective — gardens, atrium and terraces through every floor.',
+      },
+
+      // 17. Workshop
+      {
+        type: 'text',
+        heading: 'Workshop',
+        body: 'A workshop proposal developed at the 23rd Samoo Design Workshop (SDW), August 2026.',
+      },
+    ],
+  },
 ];
 
 export default projects;
