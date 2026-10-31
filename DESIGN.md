@@ -6,7 +6,25 @@
 > shadows, rounded corners, gradients). Every visual decision must trace back to
 > a token or rule below. When in doubt: less, flatter, tighter, more aligned.
 
-## Direction: International Typographic Style (Swiss)
+## Archive Refresh (October 2026)
+
+The current home and Works index follow the user's animated archive reference.
+This direction takes precedence over the older baseline below on those surfaces
+and on the shared header and footer. Project detail pages retain their reading layout.
+
+- Use the archive tokens in `src/styles/archive.css`: neutral white/grey, black,
+  and a small acid-lime accent. Keep project images in their original colors.
+- Use Inter, with zero letter spacing. The masthead, image orbit, and two-column
+  project collection provide hierarchy without decorative containers.
+- Project media may have a radius of up to 5px. Do not add shadows or gradients.
+- The orbit is a two-dimensional gallery of real project thumbnails. Hover or
+  keyboard focus selects a project; thumbnails and the central arrow open it.
+- Motion is shared through `MotionPreferencesProvider`. Pause controls stop the
+  orbit, marquee, and decorative rotation. Honor system reduced-motion settings.
+- Keep category filters, grid/list views, mobile navigation, and existing routes
+  functional. Do not replace project content or its ordering during visual edits.
+
+## Earlier Baseline: International Typographic Style (Swiss)
 
 An architecture & urban-design portfolio. The work is the content; the interface
 is a **quiet grid** that gets out of the way. Reference lineage: Müller-Brockmann,
