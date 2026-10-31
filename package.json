@@ -16,7 +16,10 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
+    "image-sizes": "node scripts/image-sizes.js",
+    "prestart": "node scripts/image-sizes.js",
     "start": "react-scripts start",
+    "prebuild": "node scripts/image-sizes.js",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"

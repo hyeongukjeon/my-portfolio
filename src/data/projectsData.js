@@ -5,12 +5,18 @@
  * header fields: `team` and `role` (strings) and `recognition` (array of
  * strings — awards, exhibitions, publications).
  * Section types:
- *   { type: 'image',                  src, alt, size: 'full'|'medium'|'small', caption? }
- *   { type: 'image-pair',             left: { src, alt, caption? }, right: { src, alt, caption? } }
+ *   { type: 'image',                  src, alt, size?, caption? }
+ *   { type: 'image-pair',             left: { src, alt, caption? }, right: { src, alt, caption? }, size? }
+ *   { type: 'image-row',              images: [{ src, alt, caption? }], aspect?: 'original', size? }
  *   { type: 'text',                   heading?, body }
- *   { type: 'image-left-text-right',  image: { src, alt, caption? }, heading?, body }
- *   { type: 'text-left-image-right',  image: { src, alt, caption? }, heading?, body }
+ *   { type: 'image-left-text-right',  image: { src, alt, caption? }, heading?, body, size? }
+ *   { type: 'text-left-image-right',  image: { src, alt, caption? }, heading?, body, size? }
  *   { type: 'quote',                  body, attribution? }
+ *
+ * `size` ('full' | 'medium' | 'small') sets how much of the screen an image may
+ * take; every size keeps the image and its caption on one screen. Use 'full'
+ * (the default; rows default to 'small') for key renders and drawings, and
+ * smaller sizes for supporting diagrams.
  */
 
 const projects = [
@@ -283,7 +289,8 @@ const projects = [
           src: '/images/projects/yongsan-riverway/mass_2.webp',
           alt: 'Mass Process Diagram 2',
           caption: 'Step 2: Carving pathways for wind and visual corridors.',
-        }
+        },
+        size: 'medium',
       },
 
       // 11. Massing Process Diagrams 3 & 4 (Side-by-side pair)
@@ -298,7 +305,8 @@ const projects = [
           src: '/images/projects/yongsan-riverway/mass_4.webp',
           alt: 'Mass Process Diagram 4',
           caption: 'Step 4: Landscape integration and green roof systems.',
-        }
+        },
+        size: 'medium',
       },
 
       // 12. Skyline Elevation (Full width)
@@ -707,22 +715,19 @@ const projects = [
         }
       },
 
-      // 14. Module Types Diagram (Medium centered)
+      // 14. Module Types & Program Distribution (Side-by-side pair)
       {
-        type: 'image',
-        src: '/images/projects/sewoon/module_types.webp',
-        alt: 'Module typology — mass, stair, and paving',
-        size: 'medium',
-        caption: 'Module catalogue — mass modules, three stair types, and paving variations.',
-      },
-
-      // 15. Program Distribution Diagram (Medium centered)
-      {
-        type: 'image',
-        src: '/images/projects/sewoon/program.webp',
-        alt: 'Program distribution',
-        size: 'medium',
-        caption: 'Program distribution — modules accommodate varied interior programs and exterior plazas.',
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/sewoon/module_types.webp',
+          alt: 'Module typology — mass, stair, and paving',
+          caption: 'Module catalogue — mass modules, three stair types, and paving variations.',
+        },
+        right: {
+          src: '/images/projects/sewoon/program.webp',
+          alt: 'Program distribution',
+          caption: 'Program distribution — modules accommodate varied interior programs and exterior plazas.',
+        },
       },
 
       // 16. 24-Hour Sewoon + Housing (Text Left, Image Right)
@@ -1211,25 +1216,26 @@ const projects = [
         caption: 'Masterplan showing the upper plaza design and housing mass layouts.',
       },
 
-      // 4. Design Principles 1-3 (Text Left, Image Right)
+      // 4. Design Principles 1-3
       {
-        type: 'image-left-text-right',
+        type: 'text',
         heading: 'Design Principles for Everyday Recovery',
         body: '1. An Urban Refuge Shaped by Daily Routines\n\nThe plaza is not a vacant civic space for events or exhibitions. We designed it as an "urban refuge" that sustains itself through the daily routines of its residents. Through a complementary structure where residential life flows into the plaza and plaza activities support residency, we aim for a living public space.\n\n2. A Climate-Protected Structure of Movement, Habitation, and Care\n\nThe cross-shaped site is a node where urban flows converge. The proposal designates this intersection as a core point where transit, habitation, and care meet, forming a climate-controlled "protective spatial structure" that reshapes spatial tensions into safe, layered civic spaces.\n\n3. Microclimate Regulation via 8-12 Story Housing Mass\n\nThe 8-to-12-story residential masses surrounding the site act as microclimate-regulating devices. These masses block external noise and pollution, creating a stable, temperate microclimate inside the public space. This allows citizens to use the plaza year-round, even during Korea\'s extreme summer heat waves and winter cold snaps.',
-        image: {
+      },
+
+      // 5. Panel 2 — left & right columns (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
           src: '/images/projects/ansan/panel_2_left.webp',
           alt: 'Transit, habitation, and care diagram',
           caption: 'Spatial connection and programmatic cross-sections.',
-        }
-      },
-
-      // 5. Panel 2 Right Column
-      {
-        type: 'image',
-        src: '/images/projects/ansan/panel_2_right.webp',
-        alt: 'Design concept diagrams',
-        size: 'medium',
-        caption: 'Design Concept Diagrams: Central circle landmark and run/walk track circulation (디자인 컨셉 다이어그램: 센트럴 서클 랜드마크 및 순환 동선)',
+        },
+        right: {
+          src: '/images/projects/ansan/panel_2_right.webp',
+          alt: 'Design concept diagrams',
+          caption: 'Design Concept Diagrams: Central circle landmark and run/walk track circulation (디자인 컨셉 다이어그램: 센트럴 서클 랜드마크 및 순환 동선)',
+        },
       },
 
       // 6. Integrated Health & Symbolic Infrastructure (Image Left, Text Right)
@@ -1413,6 +1419,7 @@ const projects = [
       {
         type: 'image-row',
         aspect: 'original',
+        size: 'full',
         images: [
           {
             src: '/images/projects/garden-of-knowledge/view_garden.webp',
@@ -1571,6 +1578,7 @@ const projects = [
           alt: 'Process 2 — natural light and clear views along the market streets',
           caption: '2 — Natural light and clear visibility improve access.',
         },
+        size: 'medium',
       },
 
       // 6. Regeneration process 3–4 (Side-by-side pair)
@@ -1586,6 +1594,7 @@ const projects = [
           alt: 'Process 4 — consolidated parcels for the new programs',
           caption: '4 — Parcel consolidation secures a new site for Re-gen Village.',
         },
+        size: 'medium',
       },
 
       // 7. Proposal
@@ -1869,6 +1878,7 @@ const projects = [
           alt: 'Section C-C',
           caption: 'Section C–C′.',
         },
+        size: 'medium',
       },
 
       // 15. Front elevation (Full width)
@@ -1876,7 +1886,7 @@ const projects = [
         type: 'image',
         src: '/images/projects/the-alley/elev_front.webp',
         alt: 'Front elevation',
-        size: 'full',
+        size: 'medium',
         caption: 'Front elevation.',
       },
 
@@ -1893,6 +1903,7 @@ const projects = [
           alt: 'Right elevation',
           caption: 'Right elevation.',
         },
+        size: 'medium',
       },
 
       // 17. Exterior & living room (Side-by-side pair)
@@ -1914,6 +1925,7 @@ const projects = [
       {
         type: 'image-row',
         aspect: 'original',
+        size: 'medium',
         images: [
           {
             src: '/images/projects/the-alley/interior_bedroom.webp',
@@ -2052,6 +2064,7 @@ const projects = [
           alt: 'Roof plan',
           caption: 'Roof plan.',
         },
+        size: 'medium',
       },
 
       // 10. Interiors (Side-by-side pair)
@@ -2089,6 +2102,7 @@ const projects = [
           alt: 'Competition version — exhibition hall',
           caption: 'Competition version — exhibition hall.',
         },
+        size: 'medium',
       },
     ],
   },

@@ -2,6 +2,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import projects from '../data/projectsData';
+import imageSizes from '../data/imageSizes.json';
 
 const sectionFade = {
   hidden: { opacity: 0, y: 12 },
@@ -44,65 +45,116 @@ function FadeInSection({ children, className = '' }) {
   );
 }
 
+/* ─── Figure sizing ─── */
+
+// Each image is sized so that it and its caption fit on one screen: the height
+// budget is the small viewport height minus the fixed header (80px), breathing
+// room and a caption. `size` sets the hierarchy — key images get the full
+// budget, supporting diagrams less. Ratios come from imageSizes.json, which
+// scripts/image-sizes.js regenerates before `npm start` and `npm run build`.
+const HEIGHT = {
+  full: 'calc(100svh - 12rem)',
+  medium: 'min(calc(100svh - 12rem), 36rem)',
+  small: 'min(calc(100svh - 14rem), 26rem)',
+};
+const WIDTH = { full: '100%', medium: '64rem', small: '44rem' };
+const ROW_HEIGHT = {
+  full: 'calc(100svh - 13rem)',
+  medium: 'min(calc(100svh - 13rem), 30rem)',
+  small: 'min(calc(100svh - 14rem), 22rem)',
+};
+const ROW_WIDTH = { full: '100%', medium: '72rem', small: '56rem' };
+
+function ratioOf(src) {
+  const size = imageSizes[src];
+  return size ? size[0] / size[1] : 1.5;
+}
+
+const sizeKey = (size, fallback = 'full') => (HEIGHT[size] ? size : fallback);
+
+function Img({ src, alt, className }) {
+  const size = imageSizes[src];
+  return (
+    <img
+      src={src}
+      alt={alt}
+      width={size?.[0]}
+      height={size?.[1]}
+      loading="lazy"
+      className={`block h-auto ${className}`}
+    />
+  );
+}
+
+function Caption({ children, className = '' }) {
+  return (
+    <figcaption className={`font-inter text-[13px] leading-5 text-ink-70 ${className}`}>
+      {children}
+    </figcaption>
+  );
+}
+
 /* ─── Section renderers ─── */
 
-function ImageSection({ src, alt, size = 'full', caption }) {
-  const sizeClasses = {
-    full: 'w-full',
-    medium: 'max-w-[1000px] mx-auto w-full',
-    small: 'max-w-[700px] mx-auto w-full',
-  };
-
+// The caption sits beside the image when there is room, otherwise below it.
+function ImageSection({ src, alt, size, caption }) {
+  const s = sizeKey(size);
+  const width = `min(100%, ${WIDTH[s]}, calc(${HEIGHT[s]} * ${ratioOf(src)}))`;
   return (
     <FadeInSection className="w-full">
-      <div className={sizeClasses[size] || 'w-full'}>
-        <figure>
-          <img
-            src={src}
-            alt={alt}
-            className="w-full object-cover"
-            loading="lazy"
-          />
-          {caption && (
-            <figcaption className="mt-3 font-inter text-[13px] leading-5 text-ink-70">
-              {caption}
-            </figcaption>
-          )}
-        </figure>
-      </div>
+      <figure className="flex flex-wrap items-end gap-x-8 gap-y-3">
+        <div className="flex-none" style={{ width }}>
+          <Img src={src} alt={alt} className="w-full" />
+        </div>
+        {caption && <Caption className="min-w-0 max-w-xl flex-[1_1_15rem]">{caption}</Caption>}
+      </figure>
     </FadeInSection>
   );
 }
 
-function ImagePairSection({ left, right }) {
+// Two to four images on one baseline: each grows in proportion to its aspect
+// ratio so all share one height, and the row narrows so that height stays
+// within the size budget. Below `md` the images stack.
+function JustifiedRow({ images, size, gap, labels = false }) {
+  const height = ROW_HEIGHT[size];
+  const ratios = images.map((img) => ratioOf(img.src));
+  const total = ratios.reduce((sum, r) => sum + r, 0);
+  const gaps = `${(images.length - 1) * gap}rem`;
   return (
-    <FadeInSection className="grid w-full grid-cols-1 gap-6 md:grid-cols-2">
-      <figure>
-        <img
-          src={left.src}
-          alt={left.alt}
-          className="w-full object-cover"
-          loading="lazy"
-        />
-        {left.caption && (
-          <figcaption className="mt-3 font-inter text-[13px] leading-5 text-ink-70">
-            {left.caption}
-          </figcaption>
-        )}
-      </figure>
-      <figure>
-        <img
-          src={right.src}
-          alt={right.alt}
-          className="w-full object-cover"
-          loading="lazy"
-        />
-        {right.caption && (
-          <figcaption className="mt-3 font-inter text-[13px] leading-5 text-ink-70">
-            {right.caption}
-          </figcaption>
-        )}
-      </figure>
+    <div
+      className={`grid gap-y-6 md:flex md:max-w-[var(--row-max)] md:items-start ${
+        images.length === 4 ? 'grid-cols-2' : 'grid-cols-1'
+      }`}
+      style={{
+        '--row-max': `min(${ROW_WIDTH[size]}, calc(${height} * ${total} + ${gaps}))`,
+        columnGap: `${gap}rem`,
+      }}
+    >
+      {images.map((img, i) => (
+        <figure key={img.src} className="min-w-0 md:[flex:var(--grow)_1_0%]" style={{ '--grow': ratios[i] }}>
+          <Img
+            src={img.src}
+            alt={img.alt}
+            className="max-h-[calc(100svh-12rem)] w-auto max-w-full md:max-h-none md:w-full"
+          />
+          {img.caption &&
+            (labels ? (
+              <figcaption className="mt-2 font-inter text-[11px] font-medium uppercase tracking-wider text-ink-70">
+                {img.caption}
+              </figcaption>
+            ) : (
+              <Caption className="mt-3">{img.caption}</Caption>
+            ))}
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+function ImagePairSection({ left, right, size }) {
+  return (
+    <FadeInSection className="w-full">
+      <JustifiedRow images={[left, right]} size={sizeKey(size)} gap={1.5} />
     </FadeInSection>
   );
 }
@@ -131,22 +183,23 @@ function TextSection({ heading, body }) {
   );
 }
 
-function ImageTextSideSection({ type, image, heading, body }) {
+// Image and text side by side on one screen: the image column is as wide as
+// the height budget allows (at most 58%, or 50% for panoramic images so the
+// text keeps a readable measure), the text takes the rest.
+function ImageTextSideSection({ type, image, heading, body, size }) {
   const isImageLeft = type === 'image-left-text-right';
+  const ratio = ratioOf(image.src);
+  const media = `min(${ratio >= 2 ? 50 : 58}%, calc(${HEIGHT[sizeKey(size)]} * ${ratio}))`;
+  const columns = isImageLeft ? `${media} minmax(0, 1fr)` : `minmax(0, 1fr) ${media}`;
 
   const imageMarkup = (
     <figure className="w-full">
-      <img
+      <Img
         src={image.src}
         alt={image.alt}
-        className="w-full object-cover"
-        loading="lazy"
+        className="max-h-[calc(100svh-12rem)] w-auto max-w-full md:max-h-none md:w-full"
       />
-      {image.caption && (
-        <figcaption className="mt-3 font-inter text-[13px] leading-5 text-ink-70">
-          {image.caption}
-        </figcaption>
-      )}
+      {image.caption && <Caption className="mt-3">{image.caption}</Caption>}
     </figure>
   );
 
@@ -172,7 +225,10 @@ function ImageTextSideSection({ type, image, heading, body }) {
 
   return (
     <FadeInSection className="w-full">
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-[1.1fr_0.9fr] md:gap-16 items-center">
+      <div
+        className="grid grid-cols-1 items-center gap-8 md:gap-10 md:[grid-template-columns:var(--columns)] lg:gap-16"
+        style={{ '--columns': columns }}
+      >
         {isImageLeft ? (
           <>
             {imageMarkup}
@@ -181,8 +237,8 @@ function ImageTextSideSection({ type, image, heading, body }) {
         ) : (
           <>
             {/* Mobile ordering: text top, image bottom */}
-            <div className="order-1 md:order-1">{textMarkup}</div>
-            <div className="order-2 md:order-2">{imageMarkup}</div>
+            {textMarkup}
+            {imageMarkup}
           </>
         )}
       </div>
@@ -190,32 +246,24 @@ function ImageTextSideSection({ type, image, heading, body }) {
   );
 }
 
-function ImageRowSection({ images, aspect }) {
-  const numImages = images.length;
-  // Dynamic columns to fill container width
-  let gridClass = 'grid-cols-2 sm:grid-cols-3 md:grid-cols-6';
-  if (numImages === 4) {
-    gridClass = 'grid-cols-2 md:grid-cols-4';
-  } else if (numImages === 3) {
-    gridClass = 'grid-cols-1 sm:grid-cols-3';
-  } else if (numImages === 2) {
-    gridClass = 'grid-cols-1 md:grid-cols-2';
+function ImageRowSection({ images, aspect, size }) {
+  // Up to four drawings keep their proportions on one baseline.
+  if (aspect === 'original' && images.length <= 4) {
+    return (
+      <FadeInSection className="w-full">
+        <JustifiedRow images={images} size={sizeKey(size, 'small')} gap={1} labels />
+      </FadeInSection>
+    );
   }
 
-  const isOriginal = aspect === 'original';
-
+  // Longer sets become an index of square crops.
   return (
     <FadeInSection className="w-full">
-      <div className={`grid ${gridClass} gap-4`}>
-        {images.map((img, i) => (
-          <figure key={i} className="text-center w-full">
-            <div className={`overflow-hidden bg-subtle w-full ${isOriginal ? '' : 'aspect-square'}`}>
-              <img
-                src={img.src}
-                alt={img.alt}
-                className={`w-full ${isOriginal ? 'h-auto object-contain' : 'h-full object-cover'}`}
-                loading="lazy"
-              />
+      <div className="grid max-w-[64rem] grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
+        {images.map((img) => (
+          <figure key={img.src} className="w-full text-center">
+            <div className="aspect-square w-full overflow-hidden bg-subtle">
+              <img src={img.src} alt={img.alt} className="h-full w-full object-cover" loading="lazy" />
             </div>
             {img.caption && (
               <figcaption className="mt-2 font-inter text-[11px] font-medium uppercase tracking-wider text-ink-70">
@@ -242,6 +290,71 @@ function QuoteSection({ body, attribution }) {
       )}
     </FadeInSection>
   );
+}
+
+const MEDIA = new Set(['image', 'image-pair', 'image-row']);
+
+// An intro text sits close to the media it introduces; other sections get room.
+function sectionSpacing(prev, section) {
+  if (!prev) return '';
+  return prev.type === 'text' && MEDIA.has(section.type) ? 'mt-8 md:mt-10' : 'mt-20 md:mt-28';
+}
+
+function renderSection(section) {
+  switch (section.type) {
+    case 'image':
+      return (
+        <ImageSection
+          src={section.src}
+          alt={section.alt}
+          size={section.size}
+          caption={section.caption}
+        />
+      );
+    case 'image-pair':
+      return (
+        <ImagePairSection
+          left={section.left}
+          right={section.right}
+          size={section.size}
+        />
+      );
+    case 'image-row':
+      return (
+        <ImageRowSection
+          images={section.images}
+          aspect={section.aspect}
+          size={section.size}
+        />
+      );
+    case 'text':
+      return (
+        <TextSection
+          heading={section.heading}
+          body={section.body}
+        />
+      );
+    case 'image-left-text-right':
+    case 'text-left-image-right':
+      return (
+        <ImageTextSideSection
+          type={section.type}
+          image={section.image}
+          heading={section.heading}
+          body={section.body}
+          size={section.size}
+        />
+      );
+    case 'quote':
+      return (
+        <QuoteSection
+          body={section.body}
+          attribution={section.attribution}
+        />
+      );
+    default:
+      return null;
+  }
 }
 
 /* ─── Main Page ─── */
@@ -369,66 +482,12 @@ export default function ProjectDetail() {
       </section>
 
       {/* ── Sections ── */}
-      <section className="mx-auto mt-12 flex w-full max-w-site flex-col gap-20 px-6 md:mt-16 md:gap-28 md:px-10 lg:px-16">
-        {project.sections.map((section, i) => {
-          switch (section.type) {
-            case 'image':
-              return (
-                <ImageSection
-                  key={i}
-                  src={section.src}
-                  alt={section.alt}
-                  size={section.size}
-                  caption={section.caption}
-                />
-              );
-            case 'image-pair':
-              return (
-                <ImagePairSection
-                  key={i}
-                  left={section.left}
-                  right={section.right}
-                />
-              );
-            case 'image-row':
-              return (
-                <ImageRowSection
-                  key={i}
-                  images={section.images}
-                  aspect={section.aspect}
-                />
-              );
-            case 'text':
-              return (
-                <TextSection
-                  key={i}
-                  heading={section.heading}
-                  body={section.body}
-                />
-              );
-            case 'image-left-text-right':
-            case 'text-left-image-right':
-              return (
-                <ImageTextSideSection
-                  key={i}
-                  type={section.type}
-                  image={section.image}
-                  heading={section.heading}
-                  body={section.body}
-                />
-              );
-            case 'quote':
-              return (
-                <QuoteSection
-                  key={i}
-                  body={section.body}
-                  attribution={section.attribution}
-                />
-              );
-            default:
-              return null;
-          }
-        })}
+      <section className="mx-auto mt-12 flex w-full max-w-site flex-col px-6 md:mt-16 md:px-10 lg:px-16">
+        {project.sections.map((section, i) => (
+          <div key={i} className={sectionSpacing(project.sections[i - 1], section)}>
+            {renderSection(section)}
+          </div>
+        ))}
       </section>
 
       {/* ── Prev / Next Navigation ── */}
