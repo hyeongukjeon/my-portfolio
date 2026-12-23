@@ -900,21 +900,22 @@ const projects = [
     slug: 'data-center-frontage',
     title: 'Urban Data Center Frontages',
     year: '2026',
-    program: 'Research / Street-View Segmentation',
+    program: "Master's Thesis / Urban Design Research",
     category: 'Research',
     location: 'Seoul, Korea',
-    thumbnail: '/images/projects/data-center-frontage/slide_08.webp',
+    thumbnail: '/images/projects/data-center-frontage/concl_current.webp',
     recognition: [
-      'Outstanding Paper Award — Urban Design Institute of Korea, 2026 Fall Conference',
+      "Master's thesis, Seoul National University — approved December 2026",
+      'Outstanding Paper Award for the preliminary findings — Urban Design Institute of Korea, 2026 Fall Conference',
     ],
     description:
-      'How do data centers meet the street? This study compares the eye-level boundary of standalone data centers in Seoul with the adjacent parcels on the same street, using continuous pedestrian-view video and image segmentation.',
+      'How do data centers meet the street? A study of 20 stand-alone data centers in Seoul that compares their ground-floor frontages with the neighboring parcels on the same street, using eye-level walking video, semantic segmentation and a vision-language model.',
     sections: [
-      // 1. Title slide (Full width)
+      // 1. Hero — the frontage today
       {
         type: 'image',
-        src: '/images/projects/data-center-frontage/slide_01.webp',
-        alt: 'Title slide — Comparing the pedestrian environment at urban data center frontages with adjacent parcels',
+        src: '/images/projects/data-center-frontage/concl_current.webp',
+        alt: 'Isometric schematic of a data center whose ground-floor frontage faces the sidewalk without visible use or entrances',
         size: 'full',
       },
 
@@ -922,170 +923,445 @@ const projects = [
       {
         type: 'text',
         heading: 'Background',
-        body: 'Data centers house servers, storage, network, power and cooling equipment. In Korea, facilities with more than 500㎡ of server-room floor area grew from 52 in 2000 to 165 in 2024, and the IEA projects global data center electricity demand to rise from about 415 TWh in 2024 to about 945 TWh by 2030. The growth is uneven: 99 of the 165 facilities (60%) sit in the capital region.\n\nIn Seoul, 42 data centers are in operation — 27 of them on standalone parcels — and 8 more are planned or under construction, spread over 14 districts. The same type of facility is registered under four different building uses across five zoning districts, so building use alone cannot flag a data center for review.',
+        body: 'With the rapid growth of cloud computing and artificial intelligence, data centers in South Korea rose from 52 in 2000 to 165 in 2024, with 60% concentrated in the Seoul Metropolitan Area. In Seoul they increasingly sit along semi-industrial, commercial and residential streets, where security-driven edges directly meet everyday sidewalks.\n\nYet regulatory debate and prior studies have focused on siting, power supply, architecture, site exteriors and community conflict, leaving the street-facing frontage largely unexamined.',
       },
 
-      // 3. Growth & distribution (Side-by-side pair)
-      {
-        type: 'image-pair',
-        left: {
-          src: '/images/projects/data-center-frontage/slide_02.webp',
-          alt: 'Growth of data centers and power demand in Korea',
-          caption: 'Growth of data centers in Korea and their concentration in the capital region.',
-        },
-        right: {
-          src: '/images/projects/data-center-frontage/slide_03.webp',
-          alt: 'Data centers and substations in Seoul',
-          caption: 'Data centers and substations in Seoul (as of September 2026).',
-        },
-      },
-
-      // 4. Zoning & street edge (Side-by-side pair)
-      {
-        type: 'image-pair',
-        left: {
-          src: '/images/projects/data-center-frontage/slide_04.webp',
-          alt: 'Zoning districts and registered building uses of the analysed data centers',
-          caption: 'Five zoning districts, four registered building uses.',
-        },
-        right: {
-          src: '/images/projects/data-center-frontage/slide_05.webp',
-          alt: 'Data center and adjacent apartment on Eonju-ro, Nonhyeon',
-          caption: 'Same street, different edge — Eonju-ro, Nonhyeon.',
-        },
-      },
-
-      // 5. Policy gap
-      {
-        type: 'text',
-        heading: 'The Gap in the Debate',
-        body: "Current policy discussions — from the Seoul Metropolitan Council, the council of district mayors and individual district offices — focus on where data centers may locate and on the conditions for permits. How the facility's boundary meets the street is not among the review items. Even in Sangam DMC, where the district unit plan was amended to admit data centers, only the designated use changed; the provisions on the street were left as they were.",
-      },
-
-      // 6. Research question
-      {
-        type: 'text',
-        heading: 'Research Question',
-        body: "The study compares the street conditions recorded from the pedestrian's viewpoint at the frontages of standalone data centers in Seoul with the adjacent-parcel segments of the same street. Rather than assuming the frontage is a negative landscape, it describes each frontage along four dimensions: visual boundary, entrance and dwelling relations, pedestrian space, and urban-fabric context.",
-      },
-
-      // 7. Aim & framework (Side-by-side pair)
-      {
-        type: 'image-pair',
-        left: {
-          src: '/images/projects/data-center-frontage/slide_06.webp',
-          alt: 'Research aim, scope and method',
-          caption: 'Research aim, scope and method.',
-        },
-        right: {
-          src: '/images/projects/data-center-frontage/slide_07.webp',
-          alt: 'Units of analysis in previous studies and the four dimensions of the street frontage',
-          caption: 'Previous studies by unit of analysis, and the four dimensions of the frontage.',
-        },
-      },
-
-      // 8. Method
-      {
-        type: 'text',
-        heading: 'Method',
-        body: 'From a working list of 51 facilities, 27 operating standalone parcels were identified, and 24 were retained after excluding sites that share a parcel, such as a university campus or an airport. The 24 sites were grouped by the dominant ground-floor use of their neighbours — office and neighbourhood commercial (14), industrial (7) and residential (3) — and a pilot survey covered seven frontages at LG U+ Nonhyeon (DC-08) and SKB Seocho (DC-20).\n\nWith a camera fixed at 1.5 m eye level, each adjacent–data center–adjacent stretch was filmed in one continuous walk and sampled every 5 m (367 frames). Mask2Former (Mapillary Vistas) and SAM 3 segmented each frame into six boundary categories. Openness is glass and entrances plus shopfronts and signage; closure is fences and railings plus opaque walls, boundary walls and louvres.',
-      },
-
-      // 9. 24 sites (Full width)
+      // 3. Growth & zoning
       {
         type: 'image',
-        src: '/images/projects/data-center-frontage/slide_08.webp',
-        alt: 'Urban context maps of the 24 analysed data centers',
-        size: 'full',
-        caption: 'Urban context within 500 m of the 24 analysed data centers.',
-      },
-
-      // 10. Typology & workflow (Side-by-side pair)
-      {
-        type: 'image-pair',
-        left: {
-          src: '/images/projects/data-center-frontage/slide_09.webp',
-          alt: 'Site selection and frontage types by adjacent ground-floor use',
-          caption: 'Site selection and the three frontage types.',
-        },
-        right: {
-          src: '/images/projects/data-center-frontage/slide_10.webp',
-          alt: 'Pedestrian-view video capture and segmentation workflow',
-          caption: 'Pedestrian-view video and segmentation workflow.',
-        },
-      },
-
-      // 11. Segmentation per 5m segment (Full width)
-      {
-        type: 'image',
-        src: '/images/projects/data-center-frontage/slide_11.webp',
-        alt: 'Segmented eye-level boundary bands per 5 m segment',
-        size: 'full',
-        caption: 'Eye-level boundary band (1.2–2.5 m) segmented per 5 m — data center frontage against adjacent parcels.',
-      },
-
-      // 12. Pilot survey (Medium centered)
-      {
-        type: 'image',
-        src: '/images/projects/data-center-frontage/slide_12.webp',
-        alt: 'Pilot survey frontages and walking routes',
+        src: '/images/projects/data-center-frontage/domestic_growth_en.webp',
+        alt: 'Growth of data centers in Korea and their regional distribution',
         size: 'medium',
-        caption: 'Pilot survey: 7 frontages, 367 frames.',
+        caption: 'Data centers in Korea grew from 52 in 2000 to 165 in 2024; 60% of them are in the Seoul Metropolitan Area.',
+      },
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/zoning_en.webp',
+        alt: 'Zoning districts of stand-alone and planned data centers in Seoul',
+        size: 'small',
+        caption: 'Zoning of the 20 stand-alone data centers and the 8 planned or under construction.',
       },
 
-      // 13. Findings
+      // 4. Seoul map
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/seoul_map_thesis_en.webp',
+        alt: 'Map of data centers and substations across the 25 districts of Seoul',
+        size: 'full',
+        caption: 'Data centers and substations in Seoul — the 20 stand-alone data centers analyzed (red), 25 operating inside buildings with other uses, 3 on shared parcels, 8 planned or under construction, and 96 substations.',
+      },
+
+      // 5. Same street, different edge
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/nonhyeon_photos_en.webp',
+        alt: 'Street photographs of a data center and its neighbors in Nonhyeon-dong',
+        size: 'medium',
+        caption: 'Same street, different edge (Nonhyeon-dong). On the south side, the data center’s retaining wall doubles as a fence and leaves no sidewalk, while the apartments across the street keep a low see-through fence and a continuous sidewalk. On Eonju-ro, bikes and motorbikes crowd the sidewalk along the data center’s fence; the neighboring apartments keep a clear planting strip.',
+      },
+
+      // 6. Framework
+      {
+        type: 'text',
+        heading: 'The Frontage',
+        body: 'The study defines the data center frontage as the zone that runs from the ground floor through setbacks and boundary elements to the edge of the sidewalk, and reads it along three dimensions: visual permeability — what the street can see through glass, planting, walls and fences; pedestrian access — whether a pedestrian entrance is visible; and street continuity — whether ground-floor use spaces and shop signs carry the life of the street across the parcel.',
+      },
+
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/frontage_definition_en.webp',
+        alt: 'Isometric diagram of a data center frontage between the parcel-side edge and the street-side pedestrian space',
+        size: 'medium',
+        caption: 'The frontage, from the parcel-side edge to the street-side pedestrian space — read through (1) the wall-height band for visual permeability, (2) the vehicle gate for pedestrian access and (3) the sidewalk for street continuity.',
+      },
+
+      // 7. Cases
+      {
+        type: 'text',
+        heading: 'Twenty Cases',
+        body: "Twenty stand-alone data centers in Seoul — 54 frontages — were selected from a citywide inventory. For each, the siting, parcel, frontage and surrounding-scale conditions were documented, and the main pedestrian frontage was compared with the adjacent parcels on the same side of the street, or with the continuing street segment where no adjacent parcel existed.",
+      },
+
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/comparison_design_en.webp',
+        alt: 'Plan diagram of a data center parcel, its same-side adjacent stretches and the opposite side of the street',
+        size: 'small',
+        caption: 'Comparison design — each data center stretch (red) against the frontages of the parcels directly beside it on the same side of the street (green); the opposite side (blue) was recorded separately to check the street section.',
+      },
+
+      // 8. Scale & street conditions
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/building_scale_en.webp',
+        alt: 'Building scale of each data center compared with its surroundings',
+        size: 'medium',
+        caption: 'Building scale — data centers average 6,162 m² parcels, 3,140 m² footprints and 57.7 m in height; the surrounding medians average 620 m², 427 m² and 30.6 m.',
+      },
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/street_conditions_en.webp',
+        alt: 'Street frontage conditions of each data center compared with its surroundings',
+        size: 'medium',
+        caption: 'Street frontage — 90.2 m of frontage, a 66.8 m facade and a 12.0 m setback on average, against 48.6 m, 38.2 m and 7.2 m on the same street.',
+      },
+
+      // 9. Method
+      {
+        type: 'text',
+        heading: 'Measuring the Street',
+        body: 'Twenty-five eye-level walking videos were recorded along the main pedestrian frontages and sampled every 5 m, with people and vehicles masked: 903 scenes in all — 393 in front of data centers, 374 in front of adjacent parcels and 136 on continuing street segments. Semantic segmentation (Mask2Former) measured the shares of planting, walls and fences in the parcel-side ground-floor band; object detection (SAM 3) located 21 kinds of elements, from entrances and signs to boundaries and equipment; and a vision-language model, checking each frame against both, judged whether a pedestrian entrance, ground-floor use, shop signs and transparent glass were visible.',
+      },
+
+      // 10. Measurement process
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/measurement_process_en.webp',
+        alt: 'Diagram of the walking-video segmentation, detection and judgment process',
+        size: 'medium',
+        caption: 'From walking video to comparison — scenes every 5 m, segmentation, object detection, scene judgment by a vision-language model, and comparison along the main pedestrian frontage.',
+      },
+
+      // 11. Validation
+      {
+        type: 'text',
+        heading: 'Validation',
+        body: "The model's judgments were checked on 150 held-out scenes (75 data center, 75 comparison). Agreement was 80–95% with the researcher's blind judgments, 86–89% with the majority of three external raters, and 91–98% between the model and its own repeat run. Across every rater and re-run, the direction of the difference — data center stretches lower than comparison stretches — never reversed.",
+      },
+
+      // 12. Findings
       {
         type: 'text',
         heading: 'Findings',
-        body: 'Along the data center segments, openness — glass, entrances and shopfronts — fell to 0.7–6.2%, against 2.6–50.1% on the adjacent parcels of the same street and 44.3–46.2% on an ordinary street opposite. Closure by fences, railings and opaque walls was higher at the data center in five of the seven frontages. On site, planting along the data centers worked as one more screen, hiding equipment and the building base.',
+        body: 'Data center frontages diverged most in pedestrian access and street continuity. Averaged over the 20 cases, a pedestrian entrance was visible in 17% of data center scenes against 32% on the comparison stretches, ground-floor use in 4% against 26% and shop signs in 7% against 32% — each lower at 16 of the 20 data centers. Transparent glass was scarcer too (9% against 27%). Walls and fences, by contrast, were on par (11% against 10%), and planting was higher (48% against 37%).\n\nPooling all 903 scenes gives the same picture against both kinds of comparison: visible ground-floor use in 4% of data center scenes, against 31% for adjacent parcels and 28% for the continuing street. The gap held across open-space, land-use and parcel-size groups and was widest on commercial and residential streets.',
       },
 
-      // 14. Boundary composition (Full width)
+      // 13. Case-level charts
       {
         type: 'image',
-        src: '/images/projects/data-center-frontage/slide_13.webp',
-        alt: 'Composition of the eye-level boundary for each frontage',
+        src: '/images/projects/data-center-frontage/case_glass_planting_walls_en.webp',
+        alt: 'Case-level shares of transparent glass, planting and walls',
         size: 'full',
-        caption: 'Composition of the eye-level boundary, frontage by frontage.',
+        caption: 'Visual permeability, case by case — transparent glass was lower at 15 of the 20 data centers, planting higher at 13, and walls and fences split evenly.',
       },
-
-      // 15. Openness vs closure (Full width)
       {
         type: 'image',
-        src: '/images/projects/data-center-frontage/slide_14.webp',
-        alt: 'Openness and closure of data center segments compared with adjacent parcels',
+        src: '/images/projects/data-center-frontage/case_use_entrance_en.webp',
+        alt: 'Case-level shares of pedestrian entrances, visible ground-floor use and shop signs',
         size: 'full',
-        caption: 'Openness and closure: data center segments against adjacent parcels and the street opposite.',
+        caption: 'Pedestrian access and street continuity, case by case — entrances, visible ground-floor use and shop signs were each lower at 16 of the 20 data centers.',
       },
 
-      // 16. Conclusion quote
+      // 14. Glass & use, parcel size
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/glass_use_en.webp',
+        alt: 'Visibility of ground-floor use in scenes where glass was visible',
+        size: 'small',
+        caption: 'Where glass was visible, indoor use could be seen behind it in 12% of data center scenes, against 58% on the comparison stretches.',
+      },
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/parcel_size_en.webp',
+        alt: 'Scene shares by parcel size',
+        size: 'small',
+        caption: 'Adjacent parcels of 3,000 m² or more still showed entrances, ground-floor use and shop signs far more often than the data centers — parcel size alone does not explain the gap.',
+      },
+
+      // 15. Interpretation
+      {
+        type: 'text',
+        heading: 'How the Frontage Forms',
+        body: "Interviews with five practitioners in design, construction management and construction showed that the frontage accumulates through permits, design and construction: tenant security specifications are often added through construction-stage design changes on top of permit-stage layout and access conditions, while ground-floor retail faces structural load, electrical routing, lifting and profitability constraints.\n\nDistrict and industrial complex plans varied in linking floor area ratio incentives to open space, public support facilities or active ground-floor uses, and in prescribing transparency and fencing. The abundant planting came from statutory landscaping and public open space typical of large parcels, combined with residual setbacks and vehicle mitigation — filling front setbacks with landscaping where comparable neighbors left plazas.",
+      },
+
+      // 16. Survey
+      {
+        type: 'text',
+        heading: 'What Pedestrians Said',
+        body: 'A web photo survey across four neighborhoods — Gasan, Sangam, Mokdong and Seocho — scored data center photos slightly higher overall, driven largely by older semi-industrial Gasan. Respondents credited wide sidewalks and greenery but faulted the lack of shops and cafés: comfortable passages without destinations.',
+      },
+      {
+        type: 'image',
+        src: '/images/projects/data-center-frontage/survey_reasons_en.webp',
+        alt: 'Reasons chosen for willingness to walk, by photo type',
+        size: 'medium',
+        caption: 'Reasons given for wanting, or not wanting, to walk there — for data center photos, trees and walking space led the positives, and the lack of shops and cafés the negatives.',
+      },
+
+      // 17. Conclusion quote
       {
         type: 'quote',
-        body: 'The question is not whether to keep data centers out, but how large parcels should be made to handle the edge where they meet the street.',
+        body: 'The street-level problem lies less in high walls than in ground floors devoid of visible human use and access, formed where guidelines written for other uses meet data center constraints.',
         attribution: 'Conclusion',
       },
 
-      // 17. Implications & next steps
-      {
-        type: 'text',
-        heading: 'Implications',
-        body: 'The share of each boundary category at ground level, the length of continuous closed edges and the position of pedestrian entrances could become review items in architectural deliberation.\n\nNext steps: extend the analysis from the seven pilot frontages to all 24 sites and classify frontage types; validate the segmentation against ground-truth labels and measure sidewalk widths and wall heights on site; and survey how pedestrians perceive these streets.',
-      },
-
-      // 18. Conclusion slide (Full width)
+      // 18. Open and closed frontages
       {
         type: 'image',
-        src: '/images/projects/data-center-frontage/slide_15.webp',
-        alt: 'Conclusions and further research',
+        src: '/images/projects/data-center-frontage/open_closed_frontages_en.webp',
+        alt: 'Photographs comparing open and closed data center frontages',
         size: 'full',
-        caption: 'Conclusions and further research.',
+        caption: 'Open and closed frontages among the 20 cases.',
       },
 
-      // 19. Publication
+      // 19. Proposal
       {
         type: 'text',
-        heading: 'Publication',
-        body: 'Presented at the 2026 Urban Design Institute of Korea Fall Conference (session: Outdoor & Public Space 2) on 17 October 2026 and awarded an Outstanding Paper Award.\n\nOriginal title: 도심 데이터센터 접면의 보행환경과 인접 필지 비교 — 가로뷰 세그멘테이션을 이용한 서울 사례 분석. Co-authored with Prof. Justin Lim Heejoon, Graduate School of Environmental Studies, Seoul National University.',
+        heading: 'Adjusting the Frontage',
+        body: 'Cases that paired ground-floor layout and open space at the planning stage, or oriented entrances toward the sidewalk, show that open frontages are achievable. The study therefore proposes that ground-floor use, entrances and open space be set together at the point when data center use is permitted, while fence materials, transparency and vehicle-mitigation forms are adjusted within the same security grade during design and construction.',
+      },
+
+      // 20. Current vs adjusted (pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/concl_current.webp',
+          alt: 'Schematic of the current frontage',
+          caption: 'Today — averaged over the 20 cases, a ground floor that shows neither use nor entrance (visible use 4% against 26% on the comparison stretches, pedestrian entrances 17% against 32%), with more planting (48% against 37%).',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/concl_adjusted.webp',
+          alt: 'Schematic of the adjusted frontage',
+          caption: 'Adjusted — server halls and security zones stay; a use space on part of the ground floor, a pedestrian entrance facing the sidewalk, and paths and seating between the planting.',
+        },
+      },
+
+      // 21. District scenarios
+      {
+        type: 'text',
+        heading: 'District Scenarios',
+        body: 'Adjustment directions were drawn for each type of street, adapting planning instruments that already work in another district.',
+      },
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/scenario_gasan_current.webp',
+          alt: 'Gasan — current frontage',
+          caption: 'Gasan, today — a ground floor set back behind wide landscaping (visible use 3% vs 14%).',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/scenario_gasan_adjusted.webp',
+          alt: 'Gasan — adjusted frontage',
+          caption: 'Adjusted — public support facilities on the ground floor facing the open space, and a resting area that combines trees and seating.',
+        },
+      },
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/scenario_sangam_current.webp',
+          alt: 'Sangam — current frontage',
+          caption: 'Sangam, today — staff-only spaces behind a glass facade and a strip of planters (shop signs 0% vs 38%).',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/scenario_sangam_adjusted.webp',
+          alt: 'Sangam — adjusted frontage',
+          caption: 'Adjusted — lobby, rest and exhibition spaces behind the glass, and an entrance path between the planters.',
+        },
+      },
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/scenario_mokdong_current.webp',
+          alt: 'Mokdong — current frontage',
+          caption: 'Mokdong, today — side and rear facades facing the in-block pedestrian axis (pedestrian entrances 0% vs 58–90%).',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/scenario_mokdong_adjusted.webp',
+          alt: 'Mokdong — adjusted frontage',
+          caption: 'Adjusted — a ground floor set back as an arcade, with active uses and entrances on the pedestrian axis.',
+        },
+      },
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/scenario_nonhyeon_seocho_current.webp',
+          alt: 'Nonhyeon and Seocho — current frontage',
+          caption: 'Nonhyeon and Seocho, today — continuous walls, retaining walls and screening planting along the sidewalk (walls and fences 31% vs 13%).',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/scenario_nonhyeon_seocho_adjusted.webp',
+          alt: 'Nonhyeon and Seocho — adjusted frontage',
+          caption: 'Adjusted — a set-back wall, a wider sidewalk and a low boundary, with an entrance path to the lobby.',
+        },
+      },
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/scenario_shopping_street_current.webp',
+          alt: 'Shopping streets — current frontage',
+          caption: 'Hwagok, Yongsan and Sangil, today — a ground floor that breaks the row of shops behind a forecourt (visible use 0–15% vs 54–79%).',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/scenario_shopping_street_adjusted.webp',
+          alt: 'Shopping streets — adjusted frontage',
+          caption: 'Adjusted — separate ground-floor shops on the street side, and open space leading to the main entrance.',
+        },
+      },
+
+      // 22. AI-edited scenes
+      {
+        type: 'text',
+        heading: 'On Site',
+        body: 'Four photographed scenes were edited with a generative AI model to show the adjustment directions in their real context. They are concept images, not designs: camera, trees, road and upper floors were kept as photographed.',
+      },
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/ai_gasan_original.webp',
+          alt: 'DC-05, Gasan — photographed scene',
+          caption: 'DC-05, Gasan — photographed.',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/ai_gasan_edited.webp',
+          alt: 'DC-05, Gasan — AI-edited concept',
+          caption: 'AI-edited concept — part of the fenced lawn becomes a resting area with planter benches, and a glass lounge with a door faces the sidewalk.',
+        },
+      },
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/ai_sangam_original.webp',
+          alt: 'DC-12, Sangam — photographed scene',
+          caption: 'DC-12, Sangam — photographed.',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/ai_sangam_edited.webp',
+          alt: 'DC-12, Sangam — AI-edited concept',
+          caption: 'AI-edited concept — the dark ground-floor glass becomes clear, revealing a lounge and exhibition space, with a door and a path through the planters.',
+        },
+      },
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/ai_mokdong_original.webp',
+          alt: 'DC-09, Mokdong — photographed scene',
+          caption: 'DC-09, Mokdong — photographed.',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/ai_mokdong_edited.webp',
+          alt: 'DC-09, Mokdong — AI-edited concept',
+          caption: 'AI-edited concept — the ground-floor band becomes an arcade with shopfronts and a café along the pedestrian street.',
+        },
+      },
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/data-center-frontage/ai_seocho_original.webp',
+          alt: 'DC-16, Seocho — photographed scene',
+          caption: 'DC-16, Seocho — photographed.',
+        },
+        right: {
+          src: '/images/projects/data-center-frontage/ai_seocho_edited.webp',
+          alt: 'DC-16, Seocho — AI-edited concept',
+          caption: 'AI-edited concept — the retaining wall steps back to widen the sidewalk, with a low seat wall, planting and a glass lobby entrance.',
+        },
+      },
+
+      // 23. Contribution & publication
+      {
+        type: 'text',
+        heading: 'Thesis',
+        body: "The validated segmentation and vision-language workflow offers a reproducible basis for comparing frontages across other urban infrastructure facilities.\n\nMaster's thesis, Interdisciplinary Program in Urban Design, Seoul National University (February 2027), advised by Prof. Justin Lim Heejoon and approved by the thesis committee in December 2026. Original title: 도심 데이터센터 접면과 주변 가로환경의 공간적 관계 — 서울시 사례를 중심으로. Preliminary findings received an Outstanding Paper Award at the 2026 Fall Conference of the Urban Design Institute of Korea.",
+      },
+    ],
+  },
+  {
+    id: 15,
+    slug: 'hearing-paths',
+    title: 'Hearing Paths',
+    year: '2026',
+    program: 'Summer School / Accessible Navigation',
+    category: 'Research',
+    location: 'Seoul, Korea',
+    team: 'Seungwon Ahn, Sangyun Lee, Hyeonguk Jeon, Vittorio Fiammenghi',
+    thumbnail: '/images/projects/hearing-paths/tactile_paving_segmentation.webp',
+    description:
+      'How do people with acquired visual impairment find their way through a city? A team project from the Open Walks Seoul summer school that reads tactile paving in sidewalk video with SAM 3 and proposes an audio layer that speaks only where the tactile path breaks.',
+    sections: [
+      // 1. Hero — SAM 3 reading of tactile paving (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/hearing-paths/tactile_paving_segmentation.webp',
+        alt: 'Tactile paving on a snow-covered sidewalk, segmented into numbered masks with confidence scores',
+        size: 'full',
+        caption: 'SAM 3 reading tactile paving in an Open Walks sidewalk frame. Each detection is outlined, numbered and scored.',
+      },
+
+      // 2. Problem
+      {
+        type: 'text',
+        heading: 'The Question',
+        body: "How do people with acquired, non-congenital visual impairment navigate cities? Hearing Paths was developed in the Open Walks Seoul summer school, run by the MIT Senseable City Lab with the Seoul AI Foundation in July 2026.\n\nTactile paving exists, but it does not always work as a continuous path. It is concentrated around subway stations, crossings and transit nodes, and the guidance often disappears between them: at one station exit it stops, leaving about 10 m without tactile information on the way to the crosswalk. Bikes, scooters, signs and construction block it, and informal parking narrows the sidewalk around it. The problem is not only absence. It is discontinuity.",
+      },
+
+      // 3. Four failure patterns (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/hearing-paths/failure_patterns.webp',
+        alt: 'Four diagrams of tactile paving failure: concentrated, disconnected, blocked and narrowed',
+        size: 'full',
+        caption: 'Four ways tactile paving stops working as a path.',
+      },
+
+      // 4. Method
+      {
+        type: 'text',
+        heading: 'Method',
+        body: 'The method starts from Open Walks street-level sidewalk video. SAM 3 picks out the tactile paving in the frames, and the places where it is missing, interrupted, blocked or unclear become failure points. Each failure point triggers a short audio cue: where no paving is detected, cues come more often; where paving is present but blocked by obstacles such as bollards, the guidance helps users get past.\n\nOpen Walks does not currently detect tactile paving. The team proposed this classification layer as a new use of its video, based on differences in material, colour, texture and paving pattern.',
+      },
+
+      // 5. SAM 3 frames (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/hearing-paths/segmentation_guidance_line.webp',
+          alt: 'A continuous tactile guidance line along the edge of a bike lane, segmented as a single mask',
+          caption: 'A continuous guidance line, read as one mask along the edge of a bike lane.',
+        },
+        right: {
+          src: '/images/projects/hearing-paths/segmentation_bollards.webp',
+          alt: 'Tactile blocks in a paved plaza lined with bollards, each block segmented separately',
+          caption: 'Tactile blocks among bollards. Where paving exists but obstacles block it, guidance helps users get past.',
+        },
+      },
+
+      // 6. Proposal
+      {
+        type: 'text',
+        heading: 'Proposal',
+        body: 'The Tactile Continuity Score does not rate the whole sidewalk. It asks whether tactile paving works as a continuous guidance system — present, uninterrupted, free of objects, clear at decision points, and connecting stations, crossings and bus stops — and outputs a tactile gap map and a priority repair list.\n\nThe Hearing Path audio layer speaks through a phone or assistive device only when the tactile path becomes missing, blocked or unclear: “Tactile path interrupted. Continue straight for 8 meters.” “Obstacle on the right.” The team demonstrated the idea as Hear-a and Hear-o, pairing audio cues with video frames from three sidewalk locations.\n\nTactile path protection uses the same data to decide where paving should be repaired, extended or protected, and where repeated bike and scooter obstruction calls for no-parking zones or relocated shared-mobility parking.\n\nThe ideal scenario, a Hearable City, combines tactile paving, Open Walks data, audio guidance and city maintenance into one adaptive support system.',
+      },
+
+      // 7. Gap map + audio layer (Side-by-side pair)
+      {
+        type: 'image-pair',
+        left: {
+          src: '/images/projects/hearing-paths/tactile_gap_map.webp',
+          alt: 'Concept diagram of a tactile gap map: a guidance line from a station to a crossing with two gaps marked as failure points',
+          caption: 'Tactile Continuity Score: a gap map marks where guidance between a station and a crossing fails.',
+        },
+        right: {
+          src: '/images/projects/hearing-paths/audio_layer_plan.webp',
+          alt: 'Plan view of a sidewalk where an audio cue is triggered at a gap in the tactile line',
+          caption: 'Hearing Path audio layer: when the physical path breaks, the audio path continues.',
+        },
+      },
+
+      // 8. Hearable City layers (Full width)
+      {
+        type: 'image',
+        src: '/images/projects/hearing-paths/hearable_city_layers.webp',
+        alt: 'Four layers of a Hearable City — physical, data, audio and city action — linked by feedback',
+        size: 'full',
+        caption: 'A Hearable City: physical, data, audio and city-action layers linked by feedback.',
+      },
+
+      // 9. Closing
+      {
+        type: 'quote',
+        body: 'The ideal city does not make blind and low-vision pedestrians guess where the path continues. It makes the path hearable.',
+        attribution: 'Ideal Scenario: A Hearable City',
       },
     ],
   },
@@ -2490,7 +2766,7 @@ const projects = [
       {
         type: 'text',
         heading: 'Workshop',
-        body: 'A workshop proposal developed at the 23rd Samoo Design Workshop (SDW), August 2026.',
+        body: 'A workshop proposal developed at the 23rd SAMOO Design Workshop (SDW), August 2026.',
       },
     ],
   },

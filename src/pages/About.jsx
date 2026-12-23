@@ -11,7 +11,7 @@ const educationData = [
     title: 'Master of Engineering, Interdisciplinary Program in Urban Design',
     org: 'Seoul National University, Seoul, South Korea (GPA 4.15 / 4.3)',
     details: [
-      'Thesis in progress on urban data center frontages and the street environment in Seoul',
+      'Thesis: The Spatial Relationship between Urban Data Center Frontages and the Surrounding Street Environment — Focusing on Cases in Seoul (approved December 2026)',
       'Advisor: Prof. Justin Lim Heejoon — Urban Design Lab (USDL)',
     ],
   },
@@ -34,8 +34,8 @@ const experienceData = [
     title: 'Researcher',
     org: 'Urban Design Lab (USDL), Seoul National University',
     details: [
-      'SNU Campus Master Plan — facility and demand analysis, phased development alternatives (SNU Office of Planning)',
-      'Daejeon Station Transfer Center — demand-based facility capacity with VISSIM scenarios (National Research Foundation of Korea)',
+      'SNU Campus Master Plan 2027–2031, Suwon campus (Feb–Dec 2026) — facility and demand analysis, phased development alternatives (SNU Office of Planning)',
+      'Daejeon Station Transfer Center (May–Oct 2026) — demand-based facility capacity with VISSIM scenarios (National Research Foundation of Korea)',
     ],
   },
   {
@@ -171,11 +171,11 @@ const publicationData = [
     details: ['With Prof. Justin Lim Heejoon, SNU Graduate School of Environmental Studies'],
   },
   {
-    year: '2026.10',
+    year: '2026',
     title:
       'Street-Level Visual Exposure of Urban Data Centers: A Context-Typology Approach to Urban Design Review in Seoul and the Seoul Metropolitan Area',
-    org: 'ISAIA 2026, 15th International Symposium on Architectural Interchanges in Asia, Daejeon — accepted for oral presentation and proceedings',
-    details: ['First author; corresponding author Prof. Justin Lim Heejoon'],
+    org: 'ISAIA 2026, 15th International Symposium on Architectural Interchanges in Asia — abstract accepted (not presented)',
+    details: ['First author, with Prof. Justin Lim Heejoon'],
   },
   {
     year: '2024.07',
@@ -192,10 +192,19 @@ const publicationData = [
 
 const exhibitionData = [
   {
+    year: '2026.08',
+    title: '23rd SAMOO Design Workshop (SDW)',
+    org: 'SAMOO Architects & Engineers — completed',
+    details: ['Individual project: Crack Link — from public area to public volume'],
+  },
+  {
     year: '2026.07',
     title: 'Open Walks Seoul Summer School',
     org: 'MIT Senseable City Lab × Seoul AI Foundation, Seoul',
-    details: ['32-hour summer school (13–16 July) — segmentation of street-level video'],
+    details: [
+      '32-hour summer school (13–16 July) — segmentation of street-level video',
+      'Team project: Hearing Paths — tactile paving continuity and audio guidance',
+    ],
   },
   {
     year: '2024.07',
