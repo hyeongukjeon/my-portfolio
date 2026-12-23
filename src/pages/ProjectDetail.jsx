@@ -47,21 +47,21 @@ function FadeInSection({ children, className = '' }) {
 
 /* ─── Figure sizing ─── */
 
-// Each image is sized so that it and its caption fit on one screen: the height
-// budget is the small viewport height minus the fixed header (80px), breathing
-// room and a caption. `size` sets the hierarchy — key images get the full
-// budget, supporting diagrams less. Ratios come from imageSizes.json, which
-// scripts/image-sizes.js regenerates before `npm start` and `npm run build`.
+// Each image is sized so that it never fills more than about 60% of the screen
+// height, leaving its caption and the next section in view. `size` sets the
+// hierarchy — key images get the full budget, supporting diagrams less. Ratios
+// come from imageSizes.json, which scripts/image-sizes.js regenerates before
+// `npm start` and `npm run build`.
 const HEIGHT = {
-  full: 'calc(100svh - 12rem)',
-  medium: 'min(calc(100svh - 12rem), 36rem)',
-  small: 'min(calc(100svh - 14rem), 26rem)',
+  full: '60svh',
+  medium: 'min(50svh, 36rem)',
+  small: 'min(40svh, 26rem)',
 };
 const WIDTH = { full: '100%', medium: '64rem', small: '44rem' };
 const ROW_HEIGHT = {
-  full: 'calc(100svh - 13rem)',
-  medium: 'min(calc(100svh - 13rem), 30rem)',
-  small: 'min(calc(100svh - 14rem), 22rem)',
+  full: '60svh',
+  medium: 'min(50svh, 30rem)',
+  small: 'min(40svh, 22rem)',
 };
 const ROW_WIDTH = { full: '100%', medium: '72rem', small: '56rem' };
 
@@ -135,7 +135,7 @@ function JustifiedRow({ images, size, gap, labels = false }) {
           <Img
             src={img.src}
             alt={img.alt}
-            className="max-h-[calc(100svh-12rem)] w-auto max-w-full md:max-h-none md:w-full"
+            className="max-h-[60svh] w-auto max-w-full md:max-h-none md:w-full"
           />
           {img.caption &&
             (labels ? (
@@ -197,7 +197,7 @@ function ImageTextSideSection({ type, image, heading, body, size }) {
       <Img
         src={image.src}
         alt={image.alt}
-        className="max-h-[calc(100svh-12rem)] w-auto max-w-full md:max-h-none md:w-full"
+        className="max-h-[60svh] w-auto max-w-full md:max-h-none md:w-full"
       />
       {image.caption && <Caption className="mt-3">{image.caption}</Caption>}
     </figure>

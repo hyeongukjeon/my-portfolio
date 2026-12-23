@@ -88,6 +88,10 @@ generous line-height on body.
 - Prefer **asymmetric** layouts: a label column + a wide content column
   (e.g. `grid-cols-[160px_minmax(0,1fr)]`) rather than everything centered.
 - Hairline rules (`border-line`) separate sections instead of cards/boxes.
+- Project detail figures never fill more than ~60% of the screen height, so the
+  caption and the next section stay in view: `full` 60svh, `medium`
+  min(50svh, 36rem), `small` min(40svh, 26rem); pairs and rows use the same
+  budget per row (`ProjectDetail.jsx` HEIGHT / ROW_HEIGHT).
 - Images: `object-cover`, no radius, no shadow. A thin `border-line` is allowed.
   Architectural renders show in full color; supporting/index imagery may be
   grayscale to keep hierarchy — decide per section, be consistent within one.
